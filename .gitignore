@@ -1,0 +1,8 @@
+/*
+!/.gitignore
+!/README.md
+!/LICENSE
+!/theme/
+!/assets/
+*.bak-*
+!/theme/2026-dark.css
