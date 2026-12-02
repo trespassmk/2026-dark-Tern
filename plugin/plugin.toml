@@ -2,5 +2,6 @@ schema = 1
 id = "dark-2026"
 name = "2026 Dark"
 version = "0.1.0"
+description = "VS Code 2026 Dark palette, tab and status styling, titles and program icons."
 window = "window.luau"
 styles = ["chrome.css"]

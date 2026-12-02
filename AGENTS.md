@@ -11,8 +11,8 @@ Design and plan: `docs/superpowers/specs/2026-12-02-dark-2026-plugin-design.md`,
 
 ## Source of truth
 
-- Official theme reference: `docs/theme-official.md`
-- VS Code reference palette: `docs/2026-dark-reference.json` (invalid JSON; trailing comma at line 305. Read with `grep`, never `jq`, never edit)
+- Official theme reference: `docs/theme-official.md` (local research notes, not committed; `.gitignore` keeps `docs/` to `docs/superpowers/`)
+- VS Code reference palette: `docs/2026-dark-reference.json` (local, not committed; invalid JSON; trailing comma at line 305. Read with `grep`, never `jq`, never edit)
 - Tern CSS theme: `theme/2026-dark.css` (live copy: `%APPDATA%\Tern\themes\2026-dark.css`)
 - Plugin: `plugin/` (manifest `plugin.toml`, `chrome.css`, `window.luau`, `lib/titles.luau`)
 - Plugin SDK docs: https://docs.stencil.so/tern/ and the installed manual (`tern docs <topic>`). The installed 0.9.41 manual wins over the web docs where they disagree (for example `#widgetbar .wg-seg` replaced `#statusline .sl-plugin`).
@@ -74,8 +74,8 @@ Plugin changes that need a real-window check (palette, tabs, status, light/high-
 Every theme edit, experiment, or test begins as a copy of the live theme, not an in-place edit:
 
 1. Fork the active theme:
-   - Source: `C:\Users\trespass\AppData\Roaming\Tern\themes\2026-dark.css`
-   - Fork: `C:\Users\trespass\AppData\Roaming\Tern\themes\2026-dark-test.css`
+   - Source: `%APPDATA%\Tern\themes\2026-dark.css`
+   - Fork: `%APPDATA%\Tern\themes\2026-dark-test.css`
 
    ```bash
    cp "$APPDATA/Tern/themes/2026-dark.css" "$APPDATA/Tern/themes/2026-dark-test.css"

@@ -47,7 +47,7 @@ they happen. The file is meant to be read, not just pasted.
 ### Plugin
 
 ```sh
-tern plugin install github.com/trespassmk/Tern-2026-dark/plugin
+tern plugin install github.com/trespassmk/2026-dark-Tern/plugin
 ```
 
 Then select Tern's built-in **Dark** theme (`dark`) in **Settings › Appearance

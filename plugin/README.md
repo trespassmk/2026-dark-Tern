@@ -3,7 +3,7 @@
 2026 Dark for Tern as a plugin. Built and checked against Tern **0.9.41**.
 
 ```sh
-tern plugin install github.com/trespassmk/Tern-2026-dark/plugin
+tern plugin install github.com/trespassmk/2026-dark-Tern/plugin
 ```
 
 Then select Tern's built-in **Dark** theme (`theme_dark: "dark"`). See the
