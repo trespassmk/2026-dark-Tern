@@ -52,7 +52,7 @@ logs a warning and does not stop the plugin from loading.
 ```sh
 tern plugin link plugin      # use the package in place
 tern plugin reload           # expect no "failed:"; the list line ends "ready"
-tern plugin unlink dark-2026 # when done
+tern plugin unlink dark-2026 # when done; `tern plugin install` also replaces a link
 ```
 
 Tests and scripts live outside this folder (`tests/`, `scripts/`) because the
@@ -60,4 +60,6 @@ whole package is copied on install and watched by Tern.
 
 - `luau tests/titles_test.luau` runs the formatter tests.
 - `scripts/check-parity.sh` checks that the plugin's palette still matches
-  `theme/2026-dark.css`.
+  `theme/2026-dark.css`; `tests/check_parity_test.sh` tests that script.
+- `tests/chrome_contrast_test.sh` checks that tab and status rules stay inside
+  the `no-preference` block, so high contrast keeps Tern's shades.

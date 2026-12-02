@@ -139,6 +139,12 @@ contrast, so Tern's high-contrast shades still win. Its selectors for tabs and
 the status bar follow Tern's rendered DOM, which can change between versions.
 Plugin details: [`plugin/README.md`](plugin/README.md).
 
+**Status.** `v0.1.0`. The formatters, the manifest and the palette parity are
+tested; `tern plugin install` from GitHub loads and reports `ready`. The tab and
+status-bar selectors were inspected on a headless Tern session, and the palette
+over the built-in `dark` theme has not yet been checked in a real window. Open
+an issue if a rule doesn't match what you see.
+
 ## See also
 
 - [Tern custom themes](https://docs.stencil.so/tern/guides/themes.html)

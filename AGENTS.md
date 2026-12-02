@@ -7,7 +7,9 @@ This repository maintains the Tern `2026-dark` look in two forms:
 - `plugin/`: the `dark-2026` Tern plugin (palette, tab/status styling, title and status formatters, program icons). Primary deliverable.
 - `theme/2026-dark.css`: the CSS-only theme, kept as the standalone install and as the palette source for the plugin.
 
-Design and plan: `docs/superpowers/specs/2026-12-02-dark-2026-plugin-design.md`, `docs/superpowers/plans/2026-12-02-dark-2026-plugin.md`. The spec is binding; record any deviation as a ruling in the plan ledger.
+Design and plan: `docs/superpowers/specs/2026-12-02-dark-2026-plugin-design.md`, `docs/superpowers/plans/2026-12-02-dark-2026-plugin.md`. The spec is binding; record any deviation in the spec.
+
+Released: `v0.1.0` (tag on `master`). The selectors and the palette over built-in `dark` have not been observed in a real Tern window; the spec marks which are inspected headless only.
 
 ## Source of truth
 
@@ -51,7 +53,9 @@ Formatters (`plugin/window.luau`, `plugin/lib/titles.luau`):
 
 ## Workflow
 
-Work on a branch or worktree, never directly on `master`. Linked plugin work is reviewed as a git diff of the branch.
+Work on a branch or worktree, never directly on `master`. Linked plugin work is reviewed as a git diff of the branch. `.worktrees/` is ignored by the whitelist; remove a worktree and its branch after merging.
+
+`tern plugin install` copies the package and replaces a link. After testing the published install, `tern plugin unlink dark-2026` (if linked) or `tern plugin remove dark-2026`, then `tern plugin link plugin` to develop again.
 
 Plugin loop (dev):
 
@@ -113,7 +117,8 @@ Exit 0 when every `--name: value` declared in the theme's `:root` blocks (`theme
 
 ## Testing
 
-- Luau tests live in `tests/` and run outside Tern: `luau tests/titles_test.luau`. Write the failing test first and watch it fail.
+- Luau tests live in `tests/` and run outside Tern: `luau tests/titles_test.luau`. Write the failing test first and watch it fail. The Luau CLI is not installed system-wide; unpack a release into the ignored `.superpowers/tools/luau/`.
+- Shell tests: `tests/check_parity_test.sh` (parity script) and `tests/chrome_contrast_test.sh` (tab and status rules stay inside the no-preference block). Both run against the repo files only.
 - The in-Tern check is mandatory regardless: `tern plugin reload` reports `ready`, tabs/window title/status segment render with the `status` widget placed (`widgets classic`), and no `exceeded 4 ms` toast appears.
 - If the `luau` CLI is unavailable, mark Luau test results `[UNVERIFIED]` and rely on the in-Tern check only.
 
