@@ -11,7 +11,8 @@
 # Element-scoped rules (ask card, nav.ft, tool heads) are not compared.
 # `color-scheme` is a plain property, not a custom one, and is never compared.
 # Assumes one declaration per line and one `{` or `}` per line.
-# Exit: 0 ok, 1 mismatches, 2 unreadable input.
+# Theme side reads `:root` blocks, also in a selector list (`:root, html`).
+# Exit: 0 ok, 1 mismatches, 2 unreadable input or no theme variables found.
 set -u
 
 root="$(cd "$(dirname "$0")/.." && pwd)"
@@ -64,7 +65,7 @@ extract() {
   '
 }
 
-t="$(extract '^:root$' "$theme")"
+t="$(extract '(^|,[ ]*):root([ ]*,|$)' "$theme")"
 pfile="$(mktemp)"
 trap 'rm -f "$pfile"' EXIT
 extract '^(:root|html[.]tn-themed)[[]data-theme=.dark.[]]$' "$plugin" > "$pfile"
@@ -84,6 +85,7 @@ printf '%s\n' "$t" | awk -F'\t' -v pfile="$pfile" '
   }
   END {
     printf "%d theme variables checked, %d problem(s)\n", total, bad + 0
+    if (total == 0) { print "no theme variables found: is there a :root block?" > "/dev/stderr"; exit 2 }
     exit (bad > 0)
   }
 '

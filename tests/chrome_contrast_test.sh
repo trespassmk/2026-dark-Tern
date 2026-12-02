@@ -1,6 +1,9 @@
 #!/usr/bin/env bash
-# Every rule that paints tab or status-bar chrome must sit inside
+# Every rule whose selector line names #tabbar or #widgetbar must sit inside
 # @media (prefers-contrast: no-preference), so Tern's high-contrast shades win.
+# Heuristic: it reads selector lines that end in `{`, so a tab or status rule
+# written without those ids (or with `{` on its own line) is not seen. Add the
+# new selector to the pattern below when you add such a rule.
 # Usage: tests/chrome_contrast_test.sh [plugin/chrome.css]
 f="${1:-plugin/chrome.css}"
 awk '
