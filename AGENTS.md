@@ -9,7 +9,7 @@ This repository maintains the Tern `2026-dark` look in two forms:
 
 `docs/` is local only: the top-level `/*` rule in `.gitignore` ignores it and nothing under it is published. Keep research notes, specs and plans there, but never rely on them being in a clone.
 
-Released: `v0.1.0` (tag on `master`). The tab and status-bar selectors were inspected on a headless Tern session (see `plugin/README.md`); the palette over built-in `dark` has not been observed in a real window.
+Released: `v1.1.0` (tag on `master`; `v1.0.0` was the CSS theme alone, `v0.1.0` the first plugin tag). The tab and status-bar selectors were inspected on a headless Tern session (see `plugin/README.md`); the palette over built-in `dark` has not been observed in a real window.
 
 ## Source of truth
 
@@ -113,7 +113,7 @@ scripts/check-parity.sh [THEME] [PLUGIN]
 # defaults: $APPDATA/Tern/themes/2026-dark.css  plugin/chrome.css
 ```
 
-Exit 0 when every `--name: value` declared in the theme's `:root` blocks (`theme/2026-dark.css` lines 3-190 and 208-222) appears in the plugin's dark block with the same value, ignoring `!important`, whitespace and selector prefix. Element-scoped rules (ask card, `nav.ft`, tool heads) are excluded. Exit 1 lists mismatches.
+Exit 0 when every `--name: value` declared in the theme's `:root` blocks (the bare `:root` block and the one inside `@media (prefers-contrast: no-preference)` in `theme/2026-dark.css`) appears in the plugin's dark block with the same value, ignoring `!important`, whitespace and selector prefix. Element-scoped rules (ask card, `nav.ft`, tool heads) are excluded. Exit 1 lists mismatches.
 
 ## Testing
 
