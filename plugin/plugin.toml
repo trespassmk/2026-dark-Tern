@@ -1,0 +1,6 @@
+schema = 1
+id = "dark-2026"
+name = "2026 Dark"
+version = "0.1.0"
+window = "window.luau"
+styles = ["chrome.css"]
