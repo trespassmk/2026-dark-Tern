@@ -5,12 +5,12 @@
 !/theme/
 !/assets/
 *.bak-*
+theme/*
 !/theme/2026-dark.css
 !/plugin/
 !/scripts/
 !/tests/
-!/docs/
-/docs/*
+docs/
 !/docs/superpowers/
 !/AGENTS.md
 !/.gitattributes
