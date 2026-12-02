@@ -6,3 +6,9 @@
 !/assets/
 *.bak-*
 !/theme/2026-dark.css
+!/plugin/
+!/scripts/
+!/tests/
+!/docs/
+!/AGENTS.md
+theme/*-test.css
