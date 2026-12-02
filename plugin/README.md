@@ -25,6 +25,9 @@ CSS theme (programs' OSC colors and the picker swatch).
   on the root element. The `!important` declarations sit inside
   `@media (prefers-contrast: no-preference)`, so Tern's high-contrast shades win.
 - Every rule is gated on `[data-theme='dark']`. The light appearance is left alone.
+- Text selection (`::selection`) takes the accent ink on a blue wash, inside the
+  same normal-contrast block. Tern applies only the colors of `::selection`, and
+  terminal cells may not take them.
 - Tab rules are scoped to `#tabbar .tb-tabs > [role='tab']`; the status bar is
   `#widgetbar`. These selectors come from Tern's rendered DOM, not a documented
   contract, and can change between versions.

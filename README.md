@@ -12,10 +12,11 @@ the light appearance stays whatever Tern uses.
 
 It ships two ways:
 
-- **Plugin** (`plugin/`): the palette plus tab and status-bar styling, tab and
-  window titles, a status segment, and program icons.
-- **CSS theme** (`theme/2026-dark.css`): the palette alone, as one CSS file.
-  No Lua, no runtime.
+- **Plugin** (`plugin/`, recommended): the full palette over Tern's built-in
+  `dark` theme, plus tab and status-bar styling, tab and window titles, a
+  status segment, and program icons.
+- **CSS theme** (`theme/2026-dark.css`): the palette alone, as one CSS file,
+  selectable as `2026-dark`. No Lua, no runtime.
 
 ## Why this one
 
@@ -139,11 +140,12 @@ contrast, so Tern's high-contrast shades still win. Its selectors for tabs and
 the status bar follow Tern's rendered DOM, which can change between versions.
 Plugin details: [`plugin/README.md`](plugin/README.md).
 
-**Status.** `v0.1.0`. The formatters, the manifest and the palette parity are
+**Status.** `v1.1.0`. The formatters, the manifest and the palette parity are
 tested; `tern plugin install` from GitHub loads and reports `ready`. The tab and
-status-bar selectors were inspected on a headless Tern session, and the palette
-over the built-in `dark` theme has not yet been checked in a real window. Open
-an issue if a rule doesn't match what you see.
+status-bar selectors were inspected on a headless Tern session. The palette over
+the built-in `dark` theme has not yet been checked in a real window. `v1.1.0`
+adds the plugin to this repository; `v1.0.0` was the CSS theme alone. Open an
+issue if a rule doesn't match what you see.
 
 ## See also
 
