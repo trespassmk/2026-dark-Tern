@@ -1,1 +1,246 @@
-:root[data-theme='dark'] { --accent: #ff00ff !important; }
+/* 2026 Dark palette for the Tern plugin dark-2026. Generated from theme/2026-dark.css.
+ * Runs on top of Tern's built-in `dark` theme, which sets these variables inline,
+ * so every declaration is !important. All of it sits inside the normal-contrast
+ * query: with prefers-contrast: more, Tern's own shades and the stock dark theme win.
+ * Gated by [data-theme='dark']; the light appearance is not painted.
+ * Keep in step with theme/2026-dark.css (scripts/check-parity.sh). */
+
+@media (prefers-contrast: no-preference) {
+  :root[data-theme='dark'] {
+    /* Window colors around the darker file editor. */
+    --tn-page: #191a1b !important; /* sidebar and panels */
+    --tn-pop: #202122 !important; /* menus and popups */
+    --card: #202122 !important; /* cards */
+    /* Use the popup color so raised controls stand out from inputs. */
+    --raise: #202122 !important; /* raised controls */
+    --code-bg: #242526 !important; /* code block background */
+    --tbl-head: #242526 !important; /* table header background */
+
+    /* Main interface text. */
+    --ink: #bfbfbf !important; /* main text */
+
+    /* Blue focus rings and solid blue buttons with white text. */
+    --accent: #3994bcb3 !important; /* outline around focused controls */
+    --accent-ink: #53a5ca !important; /* active link text */
+    --accent-fill: #297aa0 !important; /* button background */
+    --a1: #297aa0 !important;
+    --a2: #297aa0 !important;
+    --grad-ink: #ffffff !important; /* text on blue buttons */
+    --tn-grad-face: #297aa0 !important; /* base blue button color */
+
+    /* Status colors. */
+    --ok: #73c991 !important; /* success and added files */
+    --ok-fill: #3d7a54 !important; /* success background for white text */
+    --warn: #e5ba7d !important; /* warnings and changed files */
+    --bad: #f48771 !important; /* errors */
+    --bad-fill: #b04a35 !important; /* error background for white text */
+    --live: #3a94bc !important; /* running tasks and info */
+    --live-fill: #276a89 !important; /* running task background for white text */
+
+    /* Terminal text, cursor, and selection colors. */
+    --tv-bg: #121314 !important; /* terminal background */
+    --tv-fg: #cccccc !important; /* terminal text */
+    --tv-cur: #bfbfbf !important; /* terminal cursor */
+    --tv-cur-ink: #191a1b !important; /* text covered by the cursor */
+    --tn-sel: #276782 !important; /* selected editor text background */
+    --tv-sel-a: #1f323b !important; /* terminal selection color, first end */
+    --tv-sel-b: #1f323b !important;
+
+    /* The terminal's 16 standard colors. */
+    --ansi0: #000000 !important;
+    --ansi1: #cd3131 !important;
+    --ansi2: #0dbc79 !important;
+    --ansi3: #e5e510 !important;
+    --ansi4: #2472c8 !important;
+    --ansi5: #bc3fbc !important;
+    --ansi6: #11a8cd !important;
+    --ansi7: #e5e5e5 !important;
+    --ansi8: #666666 !important;
+    --ansi9: #f14c4c !important;
+    --ansi10: #23d18b !important;
+    --ansi11: #f5f543 !important;
+    --ansi12: #3b8eea !important;
+    --ansi13: #d670d6 !important;
+    --ansi14: #29b8db !important;
+    --ansi15: #e5e5e5 !important;
+
+    /* Terminal search highlights. */
+    --tv-m1: #27678280 !important; /* search matches */
+    --tv-m2: #27678290 !important; /* current search match */
+    --tv-m3: #27678260 !important; /* other matching text */
+    --tv-hit: #27678290 !important; /* current search match */
+
+    /* Colors for chat, Markdown, file changes, and the status bar. */
+    --omp-accent: #3994bc !important; /* accent text */
+    --omp-borderAccent: #3994bc !important; /* highlighted borders */
+    --omp-border: #333536 !important; /* normal borders */
+    --omp-borderMuted: #2a2b2c !important; /* faint borders */
+    --omp-dim: #858889 !important; /* faint text */
+    --omp-muted: #8c8c8c !important; /* secondary text */
+    --omp-success: #73c991 !important; /* success messages */
+    --omp-error: #f48771 !important; /* error messages */
+    --omp-warning: #e5ba7d !important; /* warning messages */
+
+    --omp-mdHeading: #79c0ff !important; /* headings */
+    --omp-mdLink: #48a0c7 !important; /* link labels */
+    --omp-mdLinkUrl: #48a0c7 !important; /* link addresses */
+    --omp-mdCode: #8c8c8c !important; /* short code snippets */
+    --omp-mdCodeBlock: #bbbebf !important; /* code block text */
+    --omp-mdCodeBlockBorder: #242526 !important; /* code block border */
+    --omp-mdQuote: #7ee787 !important; /* quoted text */
+    --omp-mdQuoteBorder: #2a2b2c !important; /* line beside quotes */
+    --omp-mdListBullet: #ffa657 !important; /* list bullets */
+    --omp-mdHr: #2a2a2a !important; /* horizontal dividers */
+
+    --omp-syntaxComment: #8b949e !important; /* code comments */
+    --omp-syntaxKeyword: #ff7b72 !important; /* language words such as if and return */
+    --omp-syntaxString: #a5d6ff !important; /* text inside quotes */
+    --omp-syntaxNumber: #79c0ff !important; /* numbers */
+    --omp-syntaxFunction: #d2a8ff !important; /* function names */
+    --omp-syntaxVariable: #c9d1d9 !important; /* variable names */
+    --omp-syntaxType: #ffa657 !important; /* type names */
+    --omp-syntaxOperator: #ff7b72 !important; /* signs such as + and = */
+    --omp-syntaxPunctuation: #bfbfbf !important; /* brackets, commas, and similar marks */
+
+    --omp-toolOutput: #bbbebf !important; /* tool output text */
+    --omp-toolDiffAdded: #7ee787 !important; /* added text */
+    --omp-toolDiffRemoved: #ffa198 !important; /* removed text */
+    --omp-toolDiffContext: #8c8c8c !important; /* unchanged text around changes */
+
+    --omp-thinkingText: #8c8c8c !important; /* thinking text */
+    --omp-thinkingMinimal: #8c8c8c !important; /* minimal thinking level */
+    --omp-thinkingOff: #858889 !important; /* thinking turned off */
+    --omp-thinkingLow: #3a94bc !important; /* low thinking level */
+    --omp-thinkingMedium: #53a5ca !important; /* medium thinking level */
+    --omp-thinkingHigh: #e5ba7d !important; /* high thinking level */
+    --omp-thinkingXhigh: #f48771 !important; /* extra-high thinking level */
+    --omp-thinkingMax: #f48771 !important; /* maximum thinking level */
+
+    --omp-statusLineModel: #48a0c7 !important; /* model name */
+    --omp-statusLinePath: #e0b97f !important; /* folder path */
+    --omp-statusLineCost: #73c991 !important; /* cost */
+    --omp-statusLineContext: #3a94bc !important; /* context usage */
+    --omp-statusLineSubagents: #3a94bc !important; /* helper agents */
+    --omp-statusLineGitClean: #73c991 !important; /* Git has no pending changes */
+    --omp-statusLineGitDirty: #e5ba7d !important; /* Git has pending changes */
+    --omp-statusLineStaged: #73c991 !important; /* files ready to commit */
+    --omp-statusLineDirty: #e5ba7d !important; /* changed files */
+    --omp-statusLineUntracked: #e5ba7d !important; /* files not tracked by Git */
+    --omp-statusLineOutput: #8c8c8c !important; /* output details */
+    --omp-statusLineSpend: #8c8c8c !important; /* spending details */
+    --omp-statusLineSep: #858889 !important; /* separators between status items */
+
+    --omp-customMessageLabel: #48a0c7 !important; /* custom message label */
+    --omp-bashMode: #e5ba7d !important; /* Bash mode label */
+    --omp-pythonMode: #3a94bc !important; /* Python mode label */
+    --omp-btwMode: #48a0c7 !important; /* side conversation label */
+    --omp-text: var(--t1) !important; /* main chat text, follows contrast */
+
+    /* Colors for info messages and dim text. */
+    --sf-info: #3a94bc !important; /* info messages */
+    --sf-c-info: var(--sf-info) !important;
+    --sf-muted: #8c8c8c !important; /* secondary text */
+
+    /* Code colors. Keep most variable names light gray and type names orange. */
+    --tk-comment: #8b949e !important; /* code comments */
+    --tk-doc: #8b949e !important; /* documentation comments */
+    --tk-keyword: #ff7b72 !important; /* language words such as if and return */
+    --tk-function: #d2a8ff !important; /* function names */
+    --tk-variable: #c9d1d9 !important; /* most variables and parameters */
+    --tk-property: #79c0ff !important; /* property names */
+    --tk-string: #a5d6ff !important; /* text inside quotes */
+    --tk-escape: #ff7b72 !important; /* special characters such as \n */
+    --tk-number: #79c0ff !important; /* numbers */
+    --tk-constant: #79c0ff !important; /* named values that do not change */
+    --tk-type: #ffa657 !important; /* type names */
+    --tk-tag: #7ee787 !important; /* markup tag names */
+    --tk-macro: #bfbfbf !important; /* macro names */
+    --tk-heading: #79c0ff !important; /* headings */
+    --tk-link: #48a0c7 !important; /* links */
+    --tk-operator: #ff7b72 !important; /* signs such as + and = */
+    --tk-punct: #bfbfbf !important; /* brackets, commas, and similar marks */
+    --tk-inserted: #7ee787 !important; /* added text */
+    --tk-deleted: #ffa198 !important; /* removed text */
+
+    /* File editor colors stay separate from the rest of the window. */
+    --ed-fg: #bbbebf !important; /* editor text */
+    --ed-dim: #858889 !important; /* faint editor text */
+    --ed-num: #858889 !important; /* line numbers */
+    --ed-num-cur: #bbbebf !important; /* current line number */
+    --ed-caret: #bbbebf !important; /* editor cursor */
+    --ed-ghost: #ffffff56 !important; /* suggested text */
+    --ed-bad: #f48771 !important; /* error text */
+    --ed-sel: #276782dd !important; /* selected text background */
+    --ed-guide: #8384854d !important; /* indentation guides */
+    --ed-bracket: #3994bc55 !important; /* matching bracket highlight */
+    --ed-link: #3a94bc !important; /* editor links */
+    --ed-thumb: #a8a9aa85 !important; /* draggable scrollbar handle */
+    --ed-flash: #ffffff13 !important; /* brief highlight after jumping to text */
+    --ed-occur: #27678260 !important; /* other copies of selected text */
+    --ed-tick: #3a94bc99 !important; /* search markers beside the scrollbar */
+    --ed-fold: #808080 !important; /* marker for folded code */
+    --ed-diag-error: #f48771 !important; /* error markers */
+    --ed-diag-warn: #e5ba7d !important; /* warning markers */
+    --ed-diag-info: #3a94bc !important; /* info markers */
+    --ed-git-add: #72c892 !important; /* added line markers */
+    --ed-git-mod: #6ab890 !important; /* changed line markers */
+    --ed-git-del: #f28772 !important; /* deleted line markers */
+    --ed-mark: #27678280 !important; /* search matches */
+    --ed-hit: #27678290 !important; /* current search match */
+    --ed-line: #242526 !important; /* current line background */
+
+    --t1: var(--ink) !important; /* main text */
+    --t2: #8c8c8c !important; /* secondary text */
+    --t3: #858889 !important; /* labels and hints */
+    --t4: #555555 !important; /* disabled text */
+    --rail: #3994bc !important; /* world panel rails and guides, accent */
+  }
+
+  /* Tern derives these from the values above at html.tn-themed. */
+  html.tn-themed[data-theme='dark'] {
+    --tv-sel: #1f323b !important; /* terminal selection background */
+    --l1: #ffffff0f !important; /* faintest borders and fills */
+    --l2: #ffffff14 !important; /* light borders and hovered rows */
+    --l3: #ffffff22 !important; /* selected rows */
+    --l4: #ffffff33 !important; /* strongest borders and fills */
+    --chip-bg: #ffffff0e !important; /* small label backgrounds */
+    --well-line: #ffffff13 !important; /* borders around inset areas */
+  }
+}
+
+/* File editor background; the sidebar and panels use --tn-page. */
+[data-theme='dark'] section.tn-pane.file .ed-text {
+  background-color: #121314; /* file editor background */
+}
+
+/* Left files sidebar uses the sidebar color, not the editor color. */
+[data-theme='dark'] nav.ft {
+  background-color: #191a1b; /* sidebar background */
+}
+
+/* File names and folders use the normal sidebar text color. */
+[data-theme='dark'] nav.ft .ft-row .lbl {
+  color: #bfbfbf; /* sidebar text */
+}
+
+/* Color tool-call heads (Bash, Edit, ...) so they stand out from chat text. */
+[data-theme='dark'] .sf-tool > .sf-tool-head {
+  --omp-toolTitle: #f48771; /* errorForeground; colors the head icon */
+}
+
+[data-theme='dark'] .sf-tool > .sf-tool-head .sf-tool-title {
+  color: #f48771; /* errorForeground; the verb text */
+}
+
+/* The ask tool's question card: recolor this one card to #7DB7F0. */
+[data-theme='dark'] .sf-col[data-role="omp.ask.card"] {
+  --accent: #7db7f0;
+  --accent-ink: #7db7f0;
+  --accent-fill: #7db7f0;
+  --omp-accent: #7db7f0;
+}
+
+/* The lighter fill needs dark ink; Tern's primary button hardcodes #fff. */
+[data-theme='dark'] .sf-col[data-role="omp.ask.card"] .sf-button[data-variant="primary"] {
+  color: #121314; /* editor.background */
+}
