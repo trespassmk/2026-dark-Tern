@@ -59,16 +59,27 @@ load because of one bad icon name.
   `#statusline .sl-plugin`, which 0.9.41 removed: it matches nothing). There is no
   `status_bar` command; segments show only while the bar holds the `status` widget
   (`widgets classic` places it). Other documented selectors: `.tn-dk-c` / `.tn-face`
-  with `[data-program]`; one tab selector, `[role='tab'][aria-selected='true']`. Other
-  tab-strip selectors, and `section.tn-pane.file .ed-text`, `.sf-tool`, the ask card
-  on 0.9.41: [UNVERIFIED] until inspected in the real window.
+  with `[data-program]`; one tab selector, `[role='tab'][aria-selected='true']`.
+- Tab strip, inspected on 0.9.41 (headless `tern serve --control` + `tern ctl dump`,
+  dark theme): `nav#tabbar > div.tb-in > div.tb-tabs.kit-tabs >
+  button.tt.kit-tab[role='tab']`, the active tab also `.on` with
+  `aria-selected='true'`; stock active fill `rgba(212,212,212,.09)`. Neighbours in
+  `div.tb-in`: `button.tn-session-tab` (the "Default" session) and
+  `button.tn-pl-scope.kit-tab`, which is also `[role='tab']`, so tab rules are scoped
+  `#tabbar .tb-tabs > [role='tab']`. The active top edge is an inset `box-shadow`, so
+  it follows the tab's rounded corners (a `border-top` would square them). The status
+  bar is `footer#widgetbar > div.wg-row`, hidden with no widgets in that session.
+  Not observed: inactive and hover tab colors (one tab only), the widget bar's border
+  and segments, high contrast. `section.tn-pane.file .ed-text`, `.sf-tool` and the ask
+  card stay [UNVERIFIED] on 0.9.41.
 - Tern reports cwd with backslashes on Windows (`~/develop\plugins\x`). `basename`
   must split on both separators (`([^/\\]+)[/\\]*$`); the docs' worked example only
   handles `/`.
 - `docs/2026-dark-reference.json` is invalid JSON (trailing comma, line 305) and must
   not be edited (AGENTS.md); read keys with `grep`, not `jq`.
 - `.gitignore` is a whitelist (`/*`); new paths need `!` entries to be committable.
-- No Luau runtime is installed on this machine.
+- Luau tests run outside Tern with the Luau CLI unpacked to `.superpowers/tools/luau/`
+  (ignored by the `/*` whitelist; nothing is installed system-wide).
 - AGENTS.md: official variables first; no omp `...Bg` tokens as surface overrides;
   fork-and-review workflow for theme edits; never commit `*-test.css`.
 

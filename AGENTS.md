@@ -148,6 +148,7 @@ After plugin edits:
 ```text
 - tern plugin reload: no "failed:", list line ends "ready", no "plugin style sheet has errors" in the Tern log.
 - scripts/check-parity.sh exits 0 after any palette change.
+- tests/chrome_contrast_test.sh exits 0 after any tab/status rule change (those rules stay inside the no-preference block).
 - luau tests/titles_test.luau passes after any formatter change.
 - Visually inspect dark, light appearance (must be unpainted) and high contrast (Tern shades win).
 - Disabling the plugin (plugins_disabled) reverts to stock dark with no residue.

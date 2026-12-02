@@ -245,29 +245,34 @@
   color: #121314; /* editor.background */
 }
 
-/* Tab strip: VS Code 2026 Dark tab colors. The active tab is the editor
-   color with a blue top edge; inactive tabs use the muted foreground. */
-[data-theme='dark'] #tabbar .tb-tabs > [role='tab'] {
-  color: #8c8c8c; /* tab.inactiveForeground */
-}
+/* Tab strip and status bar. These hard-code colors and use an #id selector, so
+   they would beat Tern's high-contrast shades even without !important; keep
+   them in normal contrast only. */
+@media (prefers-contrast: no-preference) {
+  /* Tab strip: VS Code 2026 Dark tab colors. The active tab is the editor
+     color with a blue top edge; inactive tabs use the muted foreground. */
+  [data-theme='dark'] #tabbar .tb-tabs > [role='tab'] {
+    color: #8c8c8c; /* tab.inactiveForeground */
+  }
 
-[data-theme='dark'] #tabbar .tb-tabs > [role='tab']:hover {
-  background-color: #121314; /* tab.hoverBackground */
-}
+  [data-theme='dark'] #tabbar .tb-tabs > [role='tab']:hover {
+    background-color: #121314; /* tab.hoverBackground */
+  }
 
-[data-theme='dark'] #tabbar .tb-tabs > [role='tab'][aria-selected='true'] {
-  color: #bfbfbf; /* tab.activeForeground */
-  background-color: #121314; /* tab.activeBackground */
-  box-shadow: inset 0 2px 0 #3994bc; /* tab.activeBorderTop */
-}
+  [data-theme='dark'] #tabbar .tb-tabs > [role='tab'][aria-selected='true'] {
+    color: #bfbfbf; /* tab.activeForeground */
+    background-color: #121314; /* tab.activeBackground */
+    box-shadow: inset 0 2px 0 #3994bc; /* tab.activeBorderTop */
+  }
 
-/* Status bar (Tern's #widgetbar; #statusline was removed in 0.9.41). */
-[data-theme='dark'] #widgetbar {
-  background-color: #191a1b; /* statusBar.background */
-  color: #8c8c8c; /* statusBar.foreground */
-  border-top: 1px solid #2a2b2c; /* statusBar.border */
-}
+  /* Status bar (Tern's #widgetbar; #statusline was removed in 0.9.41). */
+  [data-theme='dark'] #widgetbar {
+    background-color: #191a1b; /* statusBar.background */
+    color: #8c8c8c; /* statusBar.foreground */
+    border-top: 1px solid #2a2b2c; /* statusBar.border */
+  }
 
-[data-theme='dark'] #widgetbar .wg-seg[data-plugin='dark-2026'][data-tone='muted'] {
-  color: #8c8c8c; /* statusBar.foreground */
+  [data-theme='dark'] #widgetbar .wg-seg[data-plugin='dark-2026'][data-tone='muted'] {
+    color: #8c8c8c; /* statusBar.foreground */
+  }
 }
