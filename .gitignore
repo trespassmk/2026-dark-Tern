@@ -10,8 +10,6 @@ theme/*
 !/plugin/
 !/scripts/
 !/tests/
-docs/
-!/docs/superpowers/
 !/AGENTS.md
 !/.gitattributes
 theme/*-test.css

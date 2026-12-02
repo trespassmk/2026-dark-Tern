@@ -7,14 +7,14 @@ This repository maintains the Tern `2026-dark` look in two forms:
 - `plugin/`: the `dark-2026` Tern plugin (palette, tab/status styling, title and status formatters, program icons). Primary deliverable.
 - `theme/2026-dark.css`: the CSS-only theme, kept as the standalone install and as the palette source for the plugin.
 
-Design and plan: `docs/superpowers/specs/2026-12-02-dark-2026-plugin-design.md`, `docs/superpowers/plans/2026-12-02-dark-2026-plugin.md`. The spec is binding; record any deviation in the spec.
+`docs/` is local only: the top-level `/*` rule in `.gitignore` ignores it and nothing under it is published. Keep research notes, specs and plans there, but never rely on them being in a clone.
 
-Released: `v0.1.0` (tag on `master`). The selectors and the palette over built-in `dark` have not been observed in a real Tern window; the spec marks which are inspected headless only.
+Released: `v0.1.0` (tag on `master`). The tab and status-bar selectors were inspected on a headless Tern session (see `plugin/README.md`); the palette over built-in `dark` has not been observed in a real window.
 
 ## Source of truth
 
-- Official theme reference: `docs/theme-official.md` (local research notes, not committed; `.gitignore` keeps `docs/` to `docs/superpowers/`)
-- VS Code reference palette: `docs/2026-dark-reference.json` (local, not committed; invalid JSON; trailing comma at line 305. Read with `grep`, never `jq`, never edit)
+- Official theme reference: `docs/theme-official.md` (local only, not committed)
+- VS Code reference palette: `docs/2026-dark-reference.json` (local only, not committed; invalid JSON; trailing comma at line 305. Read with `grep`, never `jq`, never edit)
 - Tern CSS theme: `theme/2026-dark.css` (live copy: `%APPDATA%\Tern\themes\2026-dark.css`)
 - Plugin: `plugin/` (manifest `plugin.toml`, `chrome.css`, `window.luau`, `lib/titles.luau`)
 - Plugin SDK docs: https://docs.stencil.so/tern/ and the installed manual (`tern docs <topic>`). The installed 0.9.41 manual wins over the web docs where they disagree (for example `#widgetbar .wg-seg` replaced `#statusline .sl-plugin`).
