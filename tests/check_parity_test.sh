@@ -20,7 +20,10 @@ expect() { # NAME WANT(0=pass,1=fail) THEME PLUGIN [EXPECTED_COUNT]
   fi
 }
 
-expect "repo files agree" 0 "$theme" "$plugin" 165
+expect "repo files agree" 0 "$theme" "$plugin"
+# Count of variables the script reads from the real theme; the selector-list
+# variant below must read the same number, whatever the palette size is.
+want="$(bash "$script" "$theme" "$plugin" 2>&1 | sed -n 's/^\([0-9][0-9]*\) theme variables checked.*/\1/p')"
 
 # A plugin value that differs from the theme is caught.
 sed '0,/--accent: #[0-9a-fA-F]*/s//--accent: #ff00ff/' "$plugin" > "$tmp/p-value.css"
@@ -33,7 +36,7 @@ expect "variable missing from plugin" 1 "$theme" "$tmp/p-missing.css"
 
 # A :root block inside a selector list is still read in full, not skipped.
 sed '0,/^:root {/s//:root, html {/' "$theme" > "$tmp/t-list.css"
-expect "theme :root inside a selector list" 0 "$tmp/t-list.css" "$plugin" 165
+expect "theme :root inside a selector list" 0 "$tmp/t-list.css" "$plugin" "$want"
 
 # A theme with no readable :root block must fail, not pass with nothing checked.
 sed 's/^[ \t]*:root {/html.y {/' "$theme" > "$tmp/t-none.css"

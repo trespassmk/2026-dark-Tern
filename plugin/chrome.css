@@ -42,9 +42,9 @@
     --tv-fg: #cccccc !important; /* terminal text */
     --tv-cur: #bfbfbf !important; /* terminal cursor */
     --tv-cur-ink: #191a1b !important; /* text covered by the cursor */
-    --tn-sel: #276782 !important; /* selected editor text background */
-    --tv-sel-a: #1f323b !important; /* terminal selection color, first end */
-    --tv-sel-b: #1f323b !important;
+    --tn-sel: #276782dd !important; /* selected editor text background, editor.selectionBackground */
+    --tv-sel-a: #3994bc33 !important; /* terminal.selectionBackground */
+    --tv-sel-b: #3994bc33 !important; /* terminal.selectionBackground */
 
     /* The terminal's 16 standard colors. */
     --ansi0: #000000 !important;
@@ -65,9 +65,9 @@
     --ansi15: #e5e5e5 !important;
 
     /* Terminal search highlights. */
-    --tv-m1: #27678280 !important; /* search matches */
-    --tv-m2: #27678290 !important; /* current search match */
-    --tv-m3: #27678260 !important; /* other matching text */
+    --tv-m1: #27678280 !important; /* editor.findMatchHighlightBackground */
+    --tv-m2: #27678290 !important; /* editor.findMatchBackground */
+    --tv-m3: #27678260 !important; /* editor.selectionHighlightBackground */
     --tv-hit: #27678290 !important; /* current search match */
 
     /* Colors for chat, Markdown, file changes, and the status bar. */
@@ -134,7 +134,9 @@
     --omp-bashMode: #e5ba7d !important; /* Bash mode label */
     --omp-pythonMode: #3a94bc !important; /* Python mode label */
     --omp-btwMode: #48a0c7 !important; /* side conversation label */
-    --omp-text: var(--t1) !important; /* main chat text, follows contrast */
+    --omp-customMessageText: #bfbfbf !important; /* custom message text */
+    --omp-userMessageText: #bbbebf !important; /* user message text */
+    --omp-text: var(--t1, #bbbebf) !important; /* main chat text, follows contrast */
 
     /* Colors for info messages and dim text. */
     --sf-info: #3a94bc !important; /* info messages */
@@ -170,13 +172,13 @@
     --ed-caret: #bbbebf !important; /* editor cursor */
     --ed-ghost: #ffffff56 !important; /* suggested text */
     --ed-bad: #f48771 !important; /* error text */
-    --ed-sel: #276782dd !important; /* selected text background */
+    --ed-sel: #276782dd !important; /* editor.selectionBackground */
     --ed-guide: #8384854d !important; /* indentation guides */
-    --ed-bracket: #3994bc55 !important; /* matching bracket highlight */
+    --ed-bracket: #3994bc55 !important; /* editorBracketMatch.background */
     --ed-link: #3a94bc !important; /* editor links */
     --ed-thumb: #a8a9aa85 !important; /* draggable scrollbar handle */
-    --ed-flash: #ffffff13 !important; /* brief highlight after jumping to text */
-    --ed-occur: #27678260 !important; /* other copies of selected text */
+    --ed-flash: #ffffff13 !important; /* editor.rangeHighlightBackground */
+    --ed-occur: #27678260 !important; /* editor.selectionHighlightBackground */
     --ed-tick: #3a94bc99 !important; /* search markers beside the scrollbar */
     --ed-fold: #808080 !important; /* marker for folded code */
     --ed-diag-error: #f48771 !important; /* error markers */
@@ -185,9 +187,55 @@
     --ed-git-add: #72c892 !important; /* added line markers */
     --ed-git-mod: #6ab890 !important; /* changed line markers */
     --ed-git-del: #f28772 !important; /* deleted line markers */
-    --ed-mark: #27678280 !important; /* search matches */
-    --ed-hit: #27678290 !important; /* current search match */
-    --ed-line: #242526 !important; /* current line background */
+    --ed-mark: #27678280 !important; /* editor.findMatchHighlightBackground */
+    --ed-hit: #27678290 !important; /* editor.findMatchBackground */
+    --ed-line: #242526 !important; /* editor.lineHighlightBackground */
+
+    /* Surface materials from the reference palette. */
+    --well: #191a1b !important; /* recessed well fill, input.background */
+    --glass-hi: #ffffff14 !important; /* glass highlight, list.hoverBackground */
+    --fog: #242526 !important; /* opaque soft fill, textBlockQuote.background */
+    --grid-dot: #8c8c8c4d !important; /* dot-grid color, editorWhitespace.foreground */
+    --sf-card-bg: #202122 !important; /* surface card fill, editorWidget.background */
+    --sf-shade: #242526 !important; /* faint code-gutter and card-head fill, textCodeBlock.background */
+    --sf-sel: #ffffff22 !important; /* selected list item fill, list.activeSelectionBackground */
+    --sf-mark-bg: #27678280 !important; /* mark span fill, editor.findMatchHighlightBackground */
+    --sf-tint-neutral: #ffffff14 !important; /* fill for other cards, list.hoverBackground */
+    --sf-tint-user: #ffffff13 !important; /* card fill for user messages, chat.requestBubbleBackground */
+    --sf-tint-custom: #ffd16614 !important; /* custom-message card fill, no reference value; amber 8% */
+    --sf-tint-pending: #3994bc1a !important; /* pending card fill, list.dropBackground */
+    --sf-tint-info: #1e3a47 !important; /* info card fill, inputValidation.infoBackground */
+    --sf-tint-success: #347d3926 !important; /* success card fill, diffEditor.insertedLineBackground */
+    --sf-tint-error: #3a1d1d !important; /* error card fill, inputValidation.errorBackground */
+    --sf-status-bg: #191a1b !important; /* status bar background, sidebar surface */
+    --spelling-error-color: #f48771 !important; /* misspelling dots, errorForeground */
+
+    /* Ink pen (user messages). Official Tern dark default, not set by the reference. */
+    --ink-pen: #ff7040 !important; /* user message pen, official Tern dark default */
+    --ink-pen-fill: #a9391b !important; /* user fill carrying white text, official Tern dark default */
+
+    /* Surface tones. */
+    --sf-neutral: #bfbfbf !important; /* neutral tone, foreground */
+    --sf-accent: #3994bc !important; /* accent tone, focusBorder base */
+    --sf-ok: #73c991 !important; /* success tone, addedForeground */
+    --sf-warn: #e5ba7d !important; /* warning tone, overviewRuler.warningForeground */
+    --sf-bad: #f48771 !important; /* error tone, errorForeground */
+    --sf-user: var(--ink-pen) !important; /* user tone */
+
+    /* Span colors. */
+    --sf-c-muted: #8c8c8c !important; /* descriptionForeground */
+    --sf-c-dim: #858889 !important; /* editorLineNumber.foreground */
+    --sf-c-accent: #3994bc !important; /* accent text */
+    --sf-c-success: #73c991 !important; /* success text */
+    --sf-c-warning: #e5ba7d !important; /* warning text */
+    --sf-c-error: #f48771 !important; /* errorForeground */
+    --sf-c-link: #48a0c7 !important; /* textLink.foreground */
+    --sf-c-num: #79c0ff !important; /* constant.numeric */
+    --sf-c-path: #e0b97f !important; /* charts.yellow, folder path */
+    --sf-c-key: #ff7b72 !important; /* keyword */
+    --sf-c-ins: #7ee787 !important; /* markup.inserted */
+    --sf-c-del: #ffa198 !important; /* markup.deleted */
+    --sf-c-code: #8c8c8c !important; /* textPreformat.foreground */
 
     --t1: var(--ink) !important; /* main text */
     --t2: #8c8c8c !important; /* secondary text */
@@ -198,7 +246,7 @@
 
   /* Tern derives these from the values above at html.tn-themed. */
   html.tn-themed[data-theme='dark'] {
-    --tv-sel: #1f323b !important; /* terminal selection background */
+    --tv-sel: #3994bc33 !important; /* terminal.selectionBackground */
     --l1: #ffffff0f !important; /* faintest borders and fills */
     --l2: #ffffff14 !important; /* light borders and hovered rows */
     --l3: #ffffff22 !important; /* selected rows */
@@ -225,11 +273,11 @@
 
 /* Color tool-call heads (Bash, Edit, ...) so they stand out from chat text. */
 [data-theme='dark'] .sf-tool > .sf-tool-head {
-  --omp-toolTitle: #f48771; /* errorForeground; colors the head icon */
+  --omp-toolTitle: var(--bad); /* errorForeground; colors the head icon */
 }
 
 [data-theme='dark'] .sf-tool > .sf-tool-head .sf-tool-title {
-  color: #f48771; /* errorForeground; the verb text */
+  color: var(--bad); /* errorForeground; the verb text */
 }
 
 /* The ask tool's question card: recolor this one card to #7DB7F0. */
@@ -274,5 +322,11 @@
 
   [data-theme='dark'] #widgetbar .wg-seg[data-plugin='dark-2026'][data-tone='muted'] {
     color: #8c8c8c; /* statusBar.foreground */
+  }
+
+  /* Selected text color. Terminal cells may not take this; plugin views and text fields do. */
+  [data-theme='dark'] ::selection {
+    color: var(--accent-ink, #9dbcff);
+    background-color: #3994bc59; /* selected text wash, accent at 35% */
   }
 }
