@@ -5,12 +5,17 @@
 
 ![2026 Dark in Tern](assets/2026-dark-window.png)
 
-A dark theme for [Tern](https://stencil.so/tern) that ports VS Code's
-**2026 Dark** palette to Tern's CSS theme layer: window chrome, the terminal
-grid and ANSI palette, the file editor, and omp's chat, Markdown, diff and
-status-line colors. Dark only; the light appearance stays whatever Tern uses.
+A dark look for [Tern](https://stencil.so/tern) that ports VS Code's
+**2026 Dark** palette: window chrome, the terminal grid and ANSI palette, the
+file editor, and omp's chat, Markdown, diff and status-line colors. Dark only;
+the light appearance stays whatever Tern uses.
 
-One CSS file. No Lua, no plugin, no runtime.
+It ships two ways:
+
+- **Plugin** (`plugin/`): the palette plus tab and status-bar styling, tab and
+  window titles, a status segment, and program icons.
+- **CSS theme** (`theme/2026-dark.css`): the palette alone, as one CSS file.
+  No Lua, no runtime.
 
 ## Why this one
 
@@ -38,6 +43,34 @@ Tern token has to stand in for several VS Code scopes are called out where
 they happen. The file is meant to be read, not just pasted.
 
 ## Install
+
+### Plugin
+
+```sh
+tern plugin install github.com/trespassmk/Tern-2026-dark/plugin
+```
+
+Then select Tern's built-in **Dark** theme (`dark`) in **Settings › Appearance
+› Theme**. The plugin repaints that theme; it is not a theme of its own and
+does not appear in the picker. The status segment (the current directory's
+name) shows only while the status bar holds the `status` widget; `widgets
+classic` places it. Remove it with `tern plugin remove dark-2026`.
+
+To work on it in place, use `tern plugin link plugin`, then `tern plugin
+reload` after each change.
+
+**What you give up versus the CSS theme.** Tern takes the colors that programs
+query (OSC 4, 10, 11 and 12) and the theme-picker swatch only from a CSS
+theme. With the plugin they stay the stock `dark` values, so programs that ask
+for the background or foreground see Tern's, not 2026 Dark's. If you need
+those, use the CSS theme.
+
+You can also keep the CSS theme selected with the plugin installed. A CSS theme
+beats every plugin sheet per declaration, so the theme's palette wins and the
+plugin adds only what the theme is silent on: tab and status-bar styling, titles
+and icons.
+
+### CSS theme
 
 Copy `theme/2026-dark.css` into Tern's themes folder, then pick
 **2026-dark**.
@@ -100,10 +133,17 @@ The theme is dark-only. It sets `color-scheme: dark` and does not fill the
 light slot. Its ANSI colors are VS Code's default terminal palette, a separate
 registry from the workbench colors.
 
+The plugin is dark-only too: every palette rule is gated on
+`[data-theme='dark']`, and its `!important` declarations apply only in normal
+contrast, so Tern's high-contrast shades still win. Its selectors for tabs and
+the status bar follow Tern's rendered DOM, which can change between versions.
+Plugin details: [`plugin/README.md`](plugin/README.md).
+
 ## See also
 
 - [Tern custom themes](https://docs.stencil.so/tern/guides/themes.html)
 - [Tern CSS variables](https://docs.stencil.so/tern/styles/variables.html)
+- [Tern documentation](https://docs.stencil.so/tern/)
 
 ## License
 
