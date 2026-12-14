@@ -125,7 +125,7 @@ edits apply within about a second. Remove the file to uninstall.
 
 ## Compatibility
 
-Built and checked against Tern **0.9.41** on Windows. Tern's `--tn-*` and
+Built and checked against Tern **0.9.56** on Windows. Tern's `--tn-*` and
 `--ed-*` variables are version-sensitive implementation channels; the theme
 also uses Tern's documented `--tv-*`, `--tk-*`, `--omp-*` and `--ansi*`
 families.

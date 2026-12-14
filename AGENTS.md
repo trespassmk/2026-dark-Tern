@@ -17,7 +17,7 @@ Released: `v1.1.0` (tag on `master`; `v1.0.0` was the CSS theme alone, `v0.1.0` 
 - VS Code reference palette: `docs/2026-dark-reference.json` (local only, not committed; invalid JSON; trailing comma at line 305. Read with `grep`, never `jq`, never edit)
 - Tern CSS theme: `theme/2026-dark.css` (live copy: `%APPDATA%\Tern\themes\2026-dark.css`)
 - Plugin: `plugin/` (manifest `plugin.toml`, `chrome.css`, `window.luau`, `lib/titles.luau`)
-- Plugin SDK docs: https://docs.stencil.so/tern/ and the installed manual (`tern docs <topic>`). The installed 0.9.41 manual wins over the web docs where they disagree (for example `#widgetbar .wg-seg` replaced `#statusline .sl-plugin`).
+- Plugin SDK docs: https://docs.stencil.so/tern/ and the installed manual (`tern docs PAGE`). The installed 0.9.56 manual wins over the web docs where they disagree (for example `#widgetbar .wg-seg` replaced `#statusline .sl-plugin`).
 
 ## Palette invariants (theme and plugin)
 
