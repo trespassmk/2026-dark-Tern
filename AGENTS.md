@@ -14,10 +14,12 @@ Released: `v1.1.0` (tag on `master`; `v1.0.0` was the CSS theme alone, `v0.1.0` 
 ## Source of truth
 
 - Official theme reference: `docs/theme-official.md` (local only, not committed)
-- VS Code reference palette: `docs/2026-dark-reference.json` (local only, not committed; invalid JSON; trailing comma at line 305. Read with `grep`, never `jq`, never edit)
+- VS Code Dark 2026 reference: `docs/vscode-dark-2026.md` (local only, not committed; palette, syntax, drift, Tern mapping)
+- VS Code Modern UI reference: `docs/vscode-modern-ui.md` (local only, not committed; settings, layout, tabs, frosted glass, color IDs)
+- Historical palette snapshot: `docs/old.2026-dark-reference.json` (local only, not committed; stale; invalid JSON; trailing comma at line 305. Read with `grep`, never `jq`, never edit)
 - Tern CSS theme: `theme/2026-dark.css` (live copy: `%APPDATA%\Tern\themes\2026-dark.css`)
 - Plugin: `plugin/` (manifest `plugin.toml`, `chrome.css`, `window.luau`, `lib/titles.luau`)
-- Plugin SDK docs: https://docs.stencil.so/tern/ and the installed manual (`tern docs <topic>`). The installed 0.9.41 manual wins over the web docs where they disagree (for example `#widgetbar .wg-seg` replaced `#statusline .sl-plugin`).
+- Plugin SDK docs: https://docs.stencil.so/tern/ and the installed manual (`tern docs PAGE`). The installed 0.9.56 manual wins over the web docs where they disagree (for example `#widgetbar .wg-seg` replaced `#statusline .sl-plugin`).
 
 ## Palette invariants (theme and plugin)
 
@@ -161,7 +163,7 @@ After plugin edits:
 
 ## Editing boundaries
 
-- Do not modify `docs/2026-dark-reference.json` unless explicitly requested.
+- Do not modify `docs/old.2026-dark-reference.json` unless explicitly requested.
 - Do not modify backups unless explicitly requested.
 - Do not commit `*-test.css`, `*.bak-*`, or `.superpowers/`.
 - Avoid unrelated formatting changes.

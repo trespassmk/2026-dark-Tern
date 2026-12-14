@@ -1,6 +1,6 @@
 # dark-2026
 
-2026 Dark for Tern as a plugin. Built and checked against Tern **0.9.41**.
+2026 Dark for Tern as a plugin. Built and checked against Tern **0.9.56**.
 
 ```sh
 tern plugin install github.com/trespassmk/2026-dark-Tern/plugin
@@ -32,7 +32,7 @@ CSS theme (programs' OSC colors and the picker swatch).
   `#widgetbar`. These selectors come from Tern's rendered DOM, not a documented
   contract, and can change between versions.
 
-Inspected on Tern 0.9.41 (headless session, dark theme): the tab strip is
+Inspected on Tern 0.9.56 (live window and headless session, dark theme): the tab strip is
 `nav#tabbar > div.tb-in > div.tb-tabs.kit-tabs > button.tt.kit-tab[role='tab']`;
 the active tab also has `.on` and `aria-selected='true'`. `[role='tab']` also
 matches the session tab and `button.tn-pl-scope.kit-tab`, which is why the rules
