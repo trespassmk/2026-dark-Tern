@@ -1,49 +1,50 @@
-/* Tern's dark theme, based on VS Code's 2026 Dark. */
+/* 2026 Dark for Tern, rebuilt from VS Code's pinned Dark 2026 theme.
+ *
+ * Source: https://raw.githubusercontent.com/microsoft/vscode/3891537b02/extensions/theme-defaults/themes/2026-dark.json
+ * Inheritance: dark_modern.json -> dark_plus.json -> dark_vs.json
+ * Tern contract: https://docs.stencil.so/tern/styles/variables.html
+ * Omp schema: https://github.com/can1357/oh-my-pi/blob/v19.7.1/packages/tui/src/theme/schema.ts
+ *
+ * The root palette uses Tern 0.9.60's stable theme contract. The editor is
+ * intentionally scoped to #121314; VS Code's terminal remains #191a1b.
+ */
 
 :root {
   color-scheme: dark;
 
-  /* Window colors around the darker file editor. */
-  --tn-page: #191a1b; /* sidebar and panels */
-  --tn-pop: #202122; /* menus and popups */
-  --card: #202122; /* cards */
-  /* Use the popup color so raised controls stand out from inputs. */
-  --raise: #202122; /* raised controls */
-  --code-bg: #242526; /* code block background */
-  --tbl-head: #242526; /* table header background */
+  /* Tern 0.9.60 surfaces: page/sidebar, pane, cards and floating faces. */
+  --bg-1: #191a1b; /* input.background */
+  --bg-2: #191a1b; /* sideBar.background / panel.background */
+  --bg-4: #202122; /* editorWidget.background / card */
+  --bg-5: #202122; /* raised widget and hover surface */
+  --bg-6: #202122; /* menu and opaque popover surface */
 
-  /* Main interface text. */
-  --ink: #bfbfbf; /* main text */
-
-  /* Blue focus rings and solid blue buttons with white text. */
-  --accent: #3994bcb3; /* outline around focused controls */
-  --accent-ink: #53a5ca; /* active link text */
-  --accent-fill: #297aa0; /* button background */
+  /* Text and semantic colors. */
+  --accent: #3994bc; /* focusBorder base */
+  --accent-ink: #48a0c7; /* textLink.foreground */
+  --accent-fill: #297aa0; /* button.background */
   --a1: #297aa0;
   --a2: #297aa0;
-  --grad-ink: #ffffff; /* text on blue buttons */
-  --tn-grad-face: #297aa0; /* base blue button color */
+  --grad-ink: #ffffff; /* button foreground */
+  --ok: #73c991; /* gitDecoration.addedResourceForeground */
+  --ok-fill: #3d7a54; /* local white-ink success fill */
+  --warn: #e5ba7d; /* gitDecoration.modifiedResourceForeground */
+  --warn-fill: #8c6f24; /* local white-ink warning fill */
+  --bad: #f48771; /* errorForeground */
+  --bad-fill: #b04a35; /* local white-ink error fill */
+  --live: #3a94bc; /* editorLink.activeForeground */
+  --live-fill: #276a89; /* local white-ink pending fill */
 
-  /* Status colors. */
-  --ok: #73c991; /* success and added files */
-  --ok-fill: #3d7a54; /* success background for white text */
-  --warn: #e5ba7d; /* warnings and changed files */
-  --bad: #f48771; /* errors */
-  --bad-fill: #b04a35; /* error background for white text */
-  --live: #3a94bc; /* running tasks and info */
-  --live-fill: #276a89; /* running task background for white text */
-
-  /* Terminal text, cursor, and selection colors. */
-  --tv-bg: #121314; /* terminal background */
-  --tv-fg: #cccccc; /* terminal text */
-  --tv-cur: #bfbfbf; /* terminal cursor */
-  --tv-cur-ink: #191a1b; /* text covered by the cursor */
-  --tn-sel: #276782dd; /* selected editor text background, editor.selectionBackground */
+  /* VS Code terminal colors. These bare values also drive OSC and swatches. */
+  --tv-bg: #191a1b; /* terminal.background */
+  --tv-fg: #cccccc; /* terminal.foreground */
+  --tv-cur: #bfbfbf; /* terminalCursor.foreground */
+  --tv-cur-ink: #191a1b; /* terminalCursor.background */
   --tv-sel-a: #3994bc33; /* terminal.selectionBackground */
-  --tv-sel-b: #3994bc33; /* terminal.selectionBackground */
-  --tv-sel: #3994bc33; /* terminal.selectionBackground */
+  --tv-sel-b: #3994bc33;
+  --tv-sel: #3994bc33;
 
-  /* The terminal's 16 standard colors. */
+  /* VS Code's default terminal ANSI registry. */
   --ansi0: #000000;
   --ansi1: #cd3131;
   --ansi2: #0dbc79;
@@ -61,242 +62,195 @@
   --ansi14: #29b8db;
   --ansi15: #e5e5e5;
 
-  /* Terminal search highlights. */
+  /* Terminal and editor search/highlight mappings. */
   --tv-m1: #27678280; /* editor.findMatchHighlightBackground */
   --tv-m2: #27678290; /* editor.findMatchBackground */
   --tv-m3: #27678260; /* editor.selectionHighlightBackground */
-  --tv-hit: #27678290; /* current search match */
+  --tn-sel: #276782dd; /* editor.selectionBackground, internal */
 
-  /* Colors for chat, Markdown, file changes, and the status bar. */
-  --omp-accent: #3994bc; /* accent text */
-  --omp-borderAccent: #3994bc; /* highlighted borders */
-  --omp-border: #333536; /* normal borders */
-  --omp-borderMuted: #2a2b2c; /* faint borders */
-  --omp-dim: #858889; /* faint text */
-  --omp-muted: #8c8c8c; /* secondary text */
-  --omp-success: #73c991; /* success messages */
-  --omp-error: #f48771; /* error messages */
-  --omp-warning: #e5ba7d; /* warning messages */
+  /* Omp text tokens consumed by Tern; ...Bg tokens are intentionally absent. */
+  --omp-accent: #3994bc;
+  --omp-borderAccent: #3994bc;
+  --omp-border: #333536;
+  --omp-borderMuted: #2a2b2c;
+  --omp-dim: #858889;
+  --omp-muted: #8c8c8c;
+  --omp-success: #73c991;
+  --omp-error: #f48771;
+  --omp-warning: #e5ba7d;
+  --omp-text: #bbbebf;
+  --omp-customMessageText: #bfbfbf;
+  --omp-customMessageLabel: #48a0c7;
+  --omp-userMessageText: #bbbebf;
+  --omp-toolOutput: #bbbebf;
+  --omp-mdHeading: #79c0ff;
+  --omp-mdLink: #48a0c7;
+  --omp-mdLinkUrl: #48a0c7;
+  --omp-mdCode: #8c8c8c;
+  --omp-mdCodeBlock: #bbbebf;
+  --omp-mdCodeBlockBorder: #242526;
+  --omp-mdQuote: #7ee787;
+  --omp-mdQuoteBorder: #2a2b2c;
+  --omp-mdListBullet: #ffa657;
+  --omp-mdHr: #2a2a2a;
+  --omp-syntaxComment: #8b949e;
+  --omp-syntaxKeyword: #ff7b72;
+  --omp-syntaxFunction: #d2a8ff;
+  --omp-syntaxVariable: #c9d1d9;
+  --omp-syntaxString: #a5d6ff;
+  --omp-syntaxNumber: #b5cea8; /* inherited constant.numeric */
+  --omp-syntaxType: #ffa657;
+  --omp-syntaxOperator: #ff7b72;
+  --omp-syntaxPunctuation: #bbbebf;
+  --omp-toolDiffAdded: #7ee787;
+  --omp-toolDiffRemoved: #ffa198;
+  --omp-toolDiffContext: #8c8c8c;
+  --omp-thinkingText: #8c8c8c;
+  --omp-thinkingMinimal: #8c8c8c;
+  --omp-thinkingOff: #858889;
+  --omp-thinkingLow: #3a94bc;
+  --omp-thinkingMedium: #53a5ca;
+  --omp-thinkingHigh: #e5ba7d;
+  --omp-thinkingXhigh: #f48771;
+  --omp-thinkingMax: #f48771;
+  --omp-statusLineModel: #48a0c7;
+  --omp-statusLinePath: #e0b97f;
+  --omp-statusLineCost: #73c991;
+  --omp-statusLineContext: #3a94bc;
+  --omp-statusLineSubagents: #3a94bc;
+  --omp-statusLineGitClean: #73c991;
+  --omp-statusLineGitDirty: #e5ba7d;
+  --omp-statusLineStaged: #73c991;
+  --omp-statusLineDirty: #e5ba7d;
+  --omp-statusLineUntracked: #73c991; /* gitDecoration.untrackedResourceForeground */
+  --omp-statusLineOutput: #8c8c8c;
+  --omp-statusLineSpend: #8c8c8c;
+  --omp-statusLineSep: #858889;
+  --omp-bashMode: #e5ba7d;
+  --omp-pythonMode: #3a94bc;
 
-  --omp-mdHeading: #79c0ff; /* headings */
-  --omp-mdLink: #48a0c7; /* link labels */
-  --omp-mdLinkUrl: #48a0c7; /* link addresses */
-  --omp-mdCode: #8c8c8c; /* short code snippets */
-  --omp-mdCodeBlock: #bbbebf; /* code block text */
-  --omp-mdCodeBlockBorder: #242526; /* code block border */
-  --omp-mdQuote: #7ee787; /* quoted text */
-  --omp-mdQuoteBorder: #2a2b2c; /* line beside quotes */
-  --omp-mdListBullet: #ffa657; /* list bullets */
-  --omp-mdHr: #2a2a2a; /* horizontal dividers */
+  /* Flat Tern syntax tokens; TextMate scope specificity is not available. */
+  --tk-comment: #8b949e;
+  --tk-doc: #8b949e;
+  --tk-keyword: #ff7b72;
+  --tk-function: #d2a8ff;
+  --tk-variable: #c9d1d9;
+  --tk-property: #79c0ff;
+  --tk-string: #a5d6ff;
+  --tk-escape: #ff7b72;
+  --tk-number: #b5cea8; /* inherited constant.numeric */
+  --tk-constant: #79c0ff; /* broad constant rule */
+  --tk-type: #ffa657;
+  --tk-tag: #7ee787;
+  --tk-macro: #bbbebf; /* no direct VS Code macro scope; editor foreground */
+  --tk-heading: #79c0ff;
+  --tk-link: #48a0c7;
+  --tk-operator: #ff7b72;
+  --tk-punct: #bbbebf;
+  --tk-inserted: #7ee787;
+  --tk-deleted: #ffa198;
 
-  --omp-syntaxComment: #8b949e; /* code comments */
-  --omp-syntaxKeyword: #ff7b72; /* language words such as if and return */
-  --omp-syntaxString: #a5d6ff; /* text inside quotes */
-  --omp-syntaxNumber: #79c0ff; /* numbers */
-  --omp-syntaxFunction: #d2a8ff; /* function names */
-  --omp-syntaxVariable: #c9d1d9; /* variable names */
-  --omp-syntaxType: #ffa657; /* type names */
-  --omp-syntaxOperator: #ff7b72; /* signs such as + and = */
-  --omp-syntaxPunctuation: #bfbfbf; /* brackets, commas, and similar marks */
 
-  --omp-toolOutput: #bbbebf; /* tool output text */
-  --omp-toolDiffAdded: #7ee787; /* added text */
-  --omp-toolDiffRemoved: #ffa198; /* removed text */
-  --omp-toolDiffContext: #8c8c8c; /* unchanged text around changes */
-
-  --omp-thinkingText: #8c8c8c; /* thinking text */
-  --omp-thinkingMinimal: #8c8c8c; /* minimal thinking level */
-  --omp-thinkingOff: #858889; /* thinking turned off */
-  --omp-thinkingLow: #3a94bc; /* low thinking level */
-  --omp-thinkingMedium: #53a5ca; /* medium thinking level */
-  --omp-thinkingHigh: #e5ba7d; /* high thinking level */
-  --omp-thinkingXhigh: #f48771; /* extra-high thinking level */
-  --omp-thinkingMax: #f48771; /* maximum thinking level */
-
-  --omp-statusLineModel: #48a0c7; /* model name */
-  --omp-statusLinePath: #e0b97f; /* folder path */
-  --omp-statusLineCost: #73c991; /* cost */
-  --omp-statusLineContext: #3a94bc; /* context usage */
-  --omp-statusLineSubagents: #3a94bc; /* helper agents */
-  --omp-statusLineGitClean: #73c991; /* Git has no pending changes */
-  --omp-statusLineGitDirty: #e5ba7d; /* Git has pending changes */
-  --omp-statusLineStaged: #73c991; /* files ready to commit */
-  --omp-statusLineDirty: #e5ba7d; /* changed files */
-  --omp-statusLineUntracked: #e5ba7d; /* files not tracked by Git */
-  --omp-statusLineOutput: #8c8c8c; /* output details */
-  --omp-statusLineSpend: #8c8c8c; /* spending details */
-  --omp-statusLineSep: #858889; /* separators between status items */
-
-  --omp-customMessageLabel: #48a0c7; /* custom message label */
-  --omp-bashMode: #e5ba7d; /* Bash mode label */
-  --omp-pythonMode: #3a94bc; /* Python mode label */
-  --omp-btwMode: #48a0c7; /* side conversation label */
-  --omp-customMessageText: #bfbfbf; /* custom message text */
-  --omp-userMessageText: #bbbebf; /* user message text */
-  --omp-text: var(--t1, #bbbebf); /* main chat text, follows contrast */
-
-  /* Colors for info messages and dim text. */
-  --sf-info: #3a94bc; /* info messages */
-  --sf-c-info: var(--sf-info);
-  --sf-muted: #8c8c8c; /* secondary text */
-
-  /* Code colors. Keep most variable names light gray and type names orange. */
-  --tk-comment: #8b949e; /* code comments */
-  --tk-doc: #8b949e; /* documentation comments */
-  --tk-keyword: #ff7b72; /* language words such as if and return */
-  --tk-function: #d2a8ff; /* function names */
-  --tk-variable: #c9d1d9; /* most variables and parameters */
-  --tk-property: #79c0ff; /* property names */
-  --tk-string: #a5d6ff; /* text inside quotes */
-  --tk-escape: #ff7b72; /* special characters such as \n */
-  --tk-number: #79c0ff; /* numbers */
-  --tk-constant: #79c0ff; /* named values that do not change */
-  --tk-type: #ffa657; /* type names */
-  --tk-tag: #7ee787; /* markup tag names */
-  --tk-macro: #bfbfbf; /* macro names */
-  --tk-heading: #79c0ff; /* headings */
-  --tk-link: #48a0c7; /* links */
-  --tk-operator: #ff7b72; /* signs such as + and = */
-  --tk-punct: #bfbfbf; /* brackets, commas, and similar marks */
-  --tk-inserted: #7ee787; /* added text */
-  --tk-deleted: #ffa198; /* removed text */
-
-  /* File editor colors stay separate from the rest of the window. */
-  --ed-fg: #bbbebf; /* editor text */
-  --ed-dim: #858889; /* faint editor text */
-  --ed-num: #858889; /* line numbers */
-  --ed-num-cur: #bbbebf; /* current line number */
-  --ed-caret: #bbbebf; /* editor cursor */
-  --ed-ghost: #ffffff56; /* suggested text */
-  --ed-bad: #f48771; /* error text */
-  --ed-sel: #276782dd; /* editor.selectionBackground */
-  --ed-guide: #8384854d; /* indentation guides */
-  --ed-bracket: #3994bc55; /* editorBracketMatch.background */
-  --ed-link: #3a94bc; /* editor links */
-  --ed-thumb: #a8a9aa85; /* draggable scrollbar handle */
-  --ed-flash: #ffffff13; /* editor.rangeHighlightBackground */
-  --ed-occur: #27678260; /* editor.selectionHighlightBackground */
-  --ed-tick: #3a94bc99; /* search markers beside the scrollbar */
-  --ed-fold: #808080; /* marker for folded code */
-  --ed-diag-error: #f48771; /* error markers */
-  --ed-diag-warn: #e5ba7d; /* warning markers */
-  --ed-diag-info: #3a94bc; /* info markers */
-  --ed-git-add: #72c892; /* added line markers */
-  --ed-git-mod: #6ab890; /* changed line markers */
-  --ed-git-del: #f28772; /* deleted line markers */
-  --ed-mark: #27678280; /* editor.findMatchHighlightBackground */
-  --ed-hit: #27678290; /* editor.findMatchBackground */
-  --ed-line: #242526; /* editor.lineHighlightBackground */
-
-  /* Surface materials from the reference palette. */
-  --well: #191a1b; /* recessed well fill, input.background */
-  --glass-hi: #ffffff14; /* glass highlight, list.hoverBackground */
-  --fog: #242526; /* opaque soft fill, textBlockQuote.background */
-  --grid-dot: #8c8c8c4d; /* dot-grid color, editorWhitespace.foreground */
-  --sf-card-bg: #202122; /* surface card fill, editorWidget.background */
-  --sf-shade: #242526; /* faint code-gutter and card-head fill, textCodeBlock.background */
-  --sf-sel: #ffffff22; /* selected list item fill, list.activeSelectionBackground */
-  --sf-mark-bg: #27678280; /* mark span fill, editor.findMatchHighlightBackground */
-  --sf-tint-neutral: #ffffff14; /* fill for other cards, list.hoverBackground */
-  --sf-tint-user: #ffffff13; /* card fill for user messages, chat.requestBubbleBackground */
-  --sf-tint-custom: #ffd16614; /* custom-message card fill, no reference value; amber 8% */
-  --sf-tint-pending: #3994bc1a; /* pending card fill, list.dropBackground */
-  --sf-tint-info: #1e3a47; /* info card fill, inputValidation.infoBackground */
-  --sf-tint-success: #347d3926; /* success card fill, diffEditor.insertedLineBackground */
-  --sf-tint-error: #3a1d1d; /* error card fill, inputValidation.errorBackground */
-  --sf-status-bg: #191a1b; /* status bar background, sidebar surface */
-  --spelling-error-color: #f48771; /* misspelling dots, errorForeground */
-
-  /* Ink pen (user messages). Official Tern dark default, not set by the reference. */
-  --ink-pen: #ff7040; /* user message pen, official Tern dark default */
-  --ink-pen-fill: #a9391b; /* user fill carrying white text, official Tern dark default */
-
-  /* Surface tones. */
-  --sf-neutral: #bfbfbf; /* neutral tone, foreground */
-  --sf-accent: #3994bc; /* accent tone, focusBorder base */
-  --sf-ok: #73c991; /* success tone, addedForeground */
-  --sf-warn: #e5ba7d; /* warning tone, overviewRuler.warningForeground */
-  --sf-bad: #f48771; /* error tone, errorForeground */
-  --sf-user: var(--ink-pen); /* user tone */
-
-  /* Span colors. */
-  --sf-c-muted: #8c8c8c; /* descriptionForeground */
-  --sf-c-dim: #858889; /* editorLineNumber.foreground */
-  --sf-c-accent: #3994bc; /* accent text */
-  --sf-c-success: #73c991; /* success text */
-  --sf-c-warning: #e5ba7d; /* warning text */
-  --sf-c-error: #f48771; /* errorForeground */
-  --sf-c-link: #48a0c7; /* textLink.foreground */
-  --sf-c-num: #79c0ff; /* constant.numeric */
-  --sf-c-path: #e0b97f; /* charts.yellow, folder path */
-  --sf-c-key: #ff7b72; /* keyword */
-  --sf-c-ins: #7ee787; /* markup.inserted */
-  --sf-c-del: #ffa198; /* markup.deleted */
-  --sf-c-code: #8c8c8c; /* textPreformat.foreground */
-
-  /* Let Tern choose colors for copied text, drop targets, and change highlights. */
+  /* Stable materials with no direct VS Code equivalent. */
+  --glass-hi: #ffffff14;
+  --fog: #242526;
+  --grid-dot: #8c8c8c4d;
+  --sf-info: #3a94bc;
+  --sf-c-info: #3a94bc;
+  --omp-toolTitle: #bbbebf; /* tool names are text, not error indicators */
+  --sf-shade: #242526; /* textCodeBlock.background */
+  --ink-pen: #ff7040;
+  --ink-pen-fill: #a9391b;
 }
 
-section.tn-pane.file .ed-text {
-  background-color: #121314; /* file editor background */
-}
-
-/* Left files sidebar uses the sidebar color, not the editor color. */
-nav.ft {
-  background-color: #191a1b; /* sidebar background */
-}
-
-/* File names and folders use the normal sidebar text color. */
-nav.ft .ft-row .lbl {
-  color: #bfbfbf; /* sidebar text */
-}
-
-/* Use these text, border, and background shades only in normal contrast. */
-/* In high contrast, let Tern choose the shades. */
 @media (prefers-contrast: no-preference) {
   :root {
-    --t1: var(--ink); /* main text */
-    --t2: #8c8c8c; /* secondary text */
-    --t3: #858889; /* labels and hints */
-    --t4: #555555; /* disabled text */
-    --rail: #3994bc; /* world panel rails and guides, accent */
-    --l1: #ffffff0f; /* faintest borders and fills */
-    --l2: #ffffff14; /* light borders and hovered rows */
-    --l3: #ffffff22; /* selected rows */
-    --l4: #ffffff33; /* strongest borders and fills */
-    --chip-bg: #ffffff0e; /* small label backgrounds */
-    --well-line: #ffffff13; /* borders around inset areas */
+    /* Normal contrast follows the VS Code text and border steps. */
+    --t1: #bfbfbf;
+    --t2: #8c8c8c;
+    --t3: #858889;
+    --t4: #555555;
+    --rail: #3994bc;
+    --l1: #ffffff0f;
+    --l2: #2a2b2c; /* surface.border / panel.border */
+    --l3: #333536; /* input.border */
+    --l4: #707070; /* checkbox.border */
   }
-}
 
-/* Color tool-call heads (Bash, Edit, …) so they stand out from chat text. */
-.sf-tool > .sf-tool-head {
-  --omp-toolTitle: var(--bad); /* errorForeground; colors the head icon */
-}
+  /* Exact role values where VS Code exposes a distinct state. */
+  :root {
+    --accent-ring: #3994bcb3;
+    --accent-tint: #3994bc1a;
+    --accent-tint-strong: #27678280; /* editor.findMatchHighlightBackground */
+    --accent-border: #3994bc;
+    --accent-fill-hover: #2b7da3;
+    --bg-3: #191a1b; /* terminal / pane background */
+    --ok-ink: #73c991;
+    --ok-tint: #347d3926;
+    --warn-ink: #e5ba7d;
+    --warn-tint: #352a05;
+    --bad-ink: #f48771;
+    --bad-tint: #3a1d1d;
+    --live-ink: #3a94bc;
+    --live-tint: #3994bc1a;
+    --sel-bg: #4a6b78; /* inputOption.activeBackground */
+    --row-cur: #ffffff22;
+    --row-press: #ffffff33;
+    --fill-1: #ffffff0f;
+    --fill-2: #ffffff14;
+    --fill-3: #ffffff22;
+    --fill-4: #ffffff33;
+  }
 
-.sf-tool > .sf-tool-head .sf-tool-title {
-  color: var(--bad); /* errorForeground; the verb text */
-}
+  /* The editor defines these locally, so root overrides cannot reach it. */
+  section.tn-pane.file .ed {
+    --ed-fg: #bbbebf;
+    --ed-dim: #858889;
+    --ed-num: #858889;
+    --ed-num-cur: #bbbebf;
+    --ed-caret: #bbbebf;
+    --ed-ghost: #ffffff56;
+    --ed-bad: #f48771;
+    --ed-sel: #276782dd;
+    --ed-guide: #8384854d;
+    --ed-bracket: #3994bc55;
+    --ed-link: #3a94bc;
+    --ed-thumb: #a8a9aa85;
+    --ed-flash: #ffffff13;
+    --ed-occur: #27678260;
+    --ed-tick: #3a94bc99;
+    --ed-fold: #808080;
+    --ed-diag-error: #f48771;
+    --ed-diag-warn: #e5ba7d;
+    --ed-diag-info: #3a94bc;
+    --ed-git-add: #72c892;
+    --ed-git-mod: #6ab890;
+    --ed-git-del: #f28772;
+    --ed-mark: #27678280;
+    --ed-hit: #27678290;
+    --ed-line: #242526;
+  }
+  .sf-card[data-tone='info'] {
+    background-color: #1e3a47; /* inputValidation.infoBackground */
+  }
 
-/*
- * The ask tool's question card. Tern paints it from the accent family: the
- * ring and tint read --accent, the "ask" tag --omp-accent, and the Submit
- * button --accent-fill. Recolor this one card to #7DB7F0.
- */
-.sf-col[data-role="omp.ask.card"] {
-  --accent: #7db7f0;
-  --accent-ink: #7db7f0;
-  --accent-fill: #7db7f0;
-  --omp-accent: #7db7f0;
-}
+  /* VS Code editor is deeper than the terminal and window chrome. */
+  section.tn-pane.file .ed-text {
+    background-color: #121314;
+    color: #bbbebf;
+  }
 
-/* The lighter fill needs dark ink; Tern's primary button hardcodes #fff. */
-.sf-col[data-role="omp.ask.card"] .sf-button[data-variant="primary"] {
-  color: #121314; /* editor.background */
-}
+  /* The file tree remains sidebar chrome. */
+  nav.ft {
+    background-color: #191a1b;
+  }
 
-/* Selected text color. Terminal cells may not take this; plugin views and text fields do. */
-::selection {
-  color: var(--accent-ink, #9dbcff);
-  background-color: #3994bc59; /* selected text wash, accent at 35% */
+  nav.ft .ft-row .lbl {
+    color: #bfbfbf;
+  }
+
+  ::selection {
+    color: #ffffff;
+    background-color: #3994bc59;
+  }
 }
