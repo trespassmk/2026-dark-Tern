@@ -2,7 +2,7 @@
 
 2026 Dark for Tern as a plugin, rebuilt from the pinned VS Code Dark 2026
 source (`2026-dark.json` at `3891537b02`) for the Tern **0.9.60** contract.
-The rebuilt palette is unreleased; the latest release is **v1.1.0**.
+Version **v1.2.0** updates the palette to Tern 0.9.60 and fixes Reader user-message backgrounds.
 
 ```sh
 tern plugin install github.com/trespassmk/2026-dark-Tern/plugin

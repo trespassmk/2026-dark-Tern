@@ -9,7 +9,7 @@ This repository maintains the Tern `2026-dark` look in two forms:
 
 `docs/` is local only: the top-level `/*` rule in `.gitignore` ignores it and nothing under it is published. Keep research notes, specs and plans there, but never rely on them being in a clone.
 
-Released: `v1.1.0` (tag on `master`; `v1.0.0` was the CSS theme alone, `v0.1.0` the first plugin tag). The tab and status-bar selectors were observed on Tern 0.9.56 (live window and headless session; see `plugin/README.md`). The installed manual is now Tern 0.9.60 (`ce4a63c`); its documentation was re-audited. This branch carries an authorized, unreleased from-scratch repo redesign (no version bump); 0.9.60 behavior was not visually verified and the redesigned palette remains `[UNVERIFIED]` in a real window.
+Released: `v1.2.0` (tag on `master`; `v1.1.0` was the first plugin release after the CSS-only `v1.0.0`, and `v0.1.0` the first plugin tag). The tab and status-bar selectors were observed on Tern 0.9.56 (live window and headless session; see `plugin/README.md`). The installed manual is now Tern 0.9.60 (`ce4a63c`); its documentation was re-audited. Real-window appearance and platform glass remain `[UNVERIFIED]`.
 
 ## Source of truth
 
@@ -25,7 +25,7 @@ Released: `v1.1.0` (tag on `master`; `v1.0.0` was the CSS theme alone, `v0.1.0` 
 
 ## Palette invariants (theme and plugin)
 
-Authorized repo redesign (from-scratch `theme/2026-dark.css` and `plugin/chrome.css`; unreleased, no version bump, not deployed live):
+The v1.2.0 repo redesign updates `theme/2026-dark.css` and `plugin/chrome.css` for Tern 0.9.60. Real-window appearance and platform glass remain `[UNVERIFIED]`.
 
 - Surfaces: `--bg-1` input `#191a1b`; `--bg-2` sidebar `#191a1b`; `--bg-3` follows `--tv-bg` `#191a1b` (matches VS Code `terminal.background`); `--bg-4`/`--bg-5`/`--bg-6` cards/widgets/solid floats `#202122`. Keep Tern's glass materials native where VS Code has no direct equivalent.
 - File editor: `#121314` / `#bbbebf` via a scoped internal fallback (there is no stable global `--ed-bg`); `.ft` selectors are internal.

@@ -135,8 +135,7 @@ editor stays one step deeper at `#121314`.
 
 ## Compatibility
 
-The released v1.1.0 palette was checked against Tern **0.9.56** on Windows.
-The rebuilt stylesheets target Tern **0.9.60** (`ce4a63c`) and the documented
+The v1.2.0 stylesheets target Tern **0.9.60** (`ce4a63c`) and the documented
 omp text-token contract, with omp **19.7.1** as the schema reference. Headless
 CSS loading and computed-color checks cover the dark editor/sidebar and
 plugin isolation in light and high contrast. Real-window appearance and
@@ -169,11 +168,11 @@ contrast, so Tern's high-contrast shades still win. Its selectors for tabs and
 the status bar follow Tern's rendered DOM, which can change between versions.
 Plugin details: [`plugin/README.md`](plugin/README.md).
 
-**Status.** The latest release is `v1.1.0`; the rebuilt palette is unreleased.
-It replaces legacy surface tokens with Tern 0.9.60's `--bg-*`, `--fill-*`,
-selection and semantic-hue roles. The plugin's tab/title/status formatters and
-program icons are unchanged. A CSS theme is still required for matching OSC
-color replies and picker swatches; plugin CSS alone cannot supply those.
+**Status.** Latest release: `v1.2.0`. It updates the palette for Tern 0.9.60,
+replaces legacy surface tokens with `--bg-*`, `--fill-*`, selection and
+semantic-hue roles, and leaves Reader's user-message wrapper unpainted. A CSS
+theme is still required for matching OSC color replies and picker swatches;
+plugin CSS alone cannot supply those.
 
 ## See also
 
