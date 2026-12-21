@@ -3,7 +3,7 @@
 > The window is `#191a1b`. The page inside it is `#121314`.
 > Seven steps in every channel — and the whole theme follows from that.
 
-![2026 Dark in Tern](assets/2026-dark-window.png)
+![2026 Dark syntax colors in Tern’s editor](assets/2026-dark-window.png)
 
 A dark look for [Tern](https://stencil.so/tern) that ports VS Code's
 **2026 Dark** palette: window chrome, the terminal grid and ANSI palette, the
@@ -152,6 +152,8 @@ issue if a rule doesn't match what you see.
 - [Tern custom themes](https://docs.stencil.so/tern/guides/themes.html)
 - [Tern CSS variables](https://docs.stencil.so/tern/styles/variables.html)
 - [Tern documentation](https://docs.stencil.so/tern/)
+- [VS Code Dark 2026 palette](https://github.com/microsoft/vscode/blob/3891537b02/extensions/theme-defaults/themes/2026-dark.json)
+- [omp theme schema](https://github.com/can1357/oh-my-pi/blob/v19.7.1/packages/tui/src/theme/schema.ts)
 
 ## License
 
