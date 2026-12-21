@@ -115,7 +115,7 @@ edits apply within about a second. Remove the file to uninstall.
 | Window chrome | sidebar `#191a1b`, popovers and cards `#202122`, flat steel-blue accent                                     |
 | Terminal      | background `#191a1b`, foreground `#cccccc`, VS Code's 16 terminal ANSI defaults, selection and search marks |
 | File editor   | VS Code 2026 Dark syntax colors, selection, gutter marks, diagnostics and git colors                        |
-| omp           | chat and Markdown tokens, diffs, thinking levels, status-line segments                                      |
+| omp           | chat and Markdown tokens, diffs, thinking levels, status-line segments, accent tool names                   |
 
 The terminal background matches VS Code's `terminal.background` `#191a1b`; the
 editor stays one step deeper at `#121314`.
@@ -132,6 +132,7 @@ editor stays one step deeper at `#121314`.
 | Button fill                      | `#297aa0` |
 | Sidebar text                     | `#bfbfbf` |
 | Editor text                      | `#bbbebf` |
+| omp tool names                   | `#3994bc` |
 
 ## Compatibility
 

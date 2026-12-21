@@ -157,7 +157,7 @@
   --grid-dot: #8c8c8c4d;
   --sf-info: #3a94bc;
   --sf-c-info: #3a94bc;
-  --omp-toolTitle: #bbbebf; /* tool names are text, not error indicators */
+  --omp-toolTitle: #3994bc; /* omp tool names use the accent; intentional repo choice (see AGENTS.md) */
   --sf-shade: #242526; /* textCodeBlock.background */
   --ink-pen: #ff7040;
   --ink-pen-fill: #a9391b;
@@ -232,6 +232,11 @@
   }
   .sf-card[data-tone='info'] {
     background-color: #1e3a47; /* inputValidation.infoBackground */
+  }
+
+  /* omp tool headings: Reader/Spine .sf-tool-title otherwise uses --t1. */
+  [data-theme='dark'] .sf-tool-title {
+    color: var(--omp-toolTitle, #3994bc);
   }
 
   /* VS Code editor is deeper than the terminal and window chrome. */

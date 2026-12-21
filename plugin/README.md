@@ -32,6 +32,10 @@ CSS theme (programs' OSC colors and the picker swatch).
   inherited `constant.numeric`) and `#79c0ff` for generic constants; scopes that
   VS Code resolves by specificity cannot all be reproduced.
 - Every rule is gated on `[data-theme='dark']`. The light appearance is left alone.
+- omp tool headings (Bash, Read, Edit, etc.) use the accent color via
+  `--omp-toolTitle: #3994bc` and the scoped `[data-theme='dark'] .sf-tool-title`
+  rule, matching `--accent` (Reader/Spine tool heads otherwise use `--t1`); keep
+  this value when updating the palette.
 - Text selection (`::selection`) uses white text on a blue wash, inside the
   same normal-contrast block. Tern applies only the colors of `::selection`, and
   terminal cells may not take them.
