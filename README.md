@@ -132,7 +132,11 @@ editor stays one step deeper at `#121314`.
 | Button fill                      | `#297aa0` |
 | Sidebar text                     | `#bfbfbf` |
 | Editor text                      | `#bbbebf` |
-| omp tool names                   | `#3994bc` |
+| omp tool names                   | `#fa855e` |
+
+`#fa855e` for omp tool names is a color chosen by the user from the VS Code
+2026 Dark reference; it is intentionally separate from the steel-blue `--accent`
+`#3994bc`.
 
 ## Compatibility
 

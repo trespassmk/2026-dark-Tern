@@ -157,7 +157,7 @@
   --grid-dot: #8c8c8c4d;
   --sf-info: #3a94bc;
   --sf-c-info: #3a94bc;
-  --omp-toolTitle: #3994bc; /* omp tool names use the accent; intentional repo choice (see AGENTS.md) */
+  --omp-toolTitle: #fa855e; /* omp tool names: user-selected from the VS Code 2026 Dark reference (see AGENTS.md) */
   --sf-shade: #242526; /* textCodeBlock.background */
   --ink-pen: #ff7040;
   --ink-pen-fill: #a9391b;
@@ -236,7 +236,7 @@
 
   /* omp tool headings: Reader/Spine .sf-tool-title otherwise uses --t1. */
   [data-theme='dark'] .sf-tool-title {
-    color: var(--omp-toolTitle, #3994bc);
+    color: var(--omp-toolTitle, #fa855e);
   }
 
   /* VS Code editor is deeper than the terminal and window chrome. */

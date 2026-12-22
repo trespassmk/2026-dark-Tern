@@ -141,7 +141,7 @@
     --grid-dot: #8c8c8c4d !important;
     --sf-info: #3a94bc !important;
     --sf-c-info: #3a94bc !important;
-    --omp-toolTitle: #3994bc !important; /* omp tool names use the accent; keep in parity with theme/2026-dark.css */
+    --omp-toolTitle: #fa855e !important; /* omp tool names: user-selected from the VS Code 2026 Dark reference; keep in parity with theme/2026-dark.css */
     --sf-shade: #242526 !important;
     --ink-pen: #ff7040 !important;
     --ink-pen-fill: #a9391b !important;
@@ -236,7 +236,7 @@
 
   /* omp tool headings: Reader/Spine .sf-tool-title otherwise uses --t1. */
   [data-theme='dark'] .sf-tool-title {
-    color: var(--omp-toolTitle, #3994bc) !important;
+    color: var(--omp-toolTitle, #fa855e) !important;
   }
 
   /* VS Code 2026 Dark tab strip: active editor color, muted inactive tabs. */
