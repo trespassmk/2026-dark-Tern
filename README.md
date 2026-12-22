@@ -52,10 +52,11 @@ they happen. The file is meant to be read, not just pasted.
 tern plugin install github.com/trespassmk/2026-dark-Tern/plugin
 ```
 
-Then select a dark theme: Tern 0.9.60's default built-in dark look is
-**Titanium** (`theme_dark: "titanium"`; there is no `dark` theme id). The plugin
-paints its palette over the selected dark theme's variables; it is not a theme
-of its own and does not appear in the picker. The status segment (the current
+Then select a dark theme: Tern 1.0.2's default built-in dark look is
+**Titanium** (`theme_dark: "titanium"`; the Classic theme's `dark` look has id
+`classic`, so there is no `dark` theme id). The plugin paints its palette over
+the selected dark theme's variables; it is not a theme of its own and does not
+appear in the picker. The status segment (the current
 directory's name) shows while the widget bar holds the **Plugin segments**
 (`status`) widget; `widgets classic` places it. Remove it with `tern plugin
 remove dark-2026`.
@@ -139,11 +140,12 @@ editor stays one step deeper at `#121314`.
 
 ## Compatibility
 
-The v1.2.0 stylesheets target Tern **0.9.60** (`ce4a63c`) and the documented
-omp text-token contract, with omp **19.7.1** as the schema reference. Headless
-CSS loading and computed-color checks cover the dark editor/sidebar and
-plugin isolation in light and high contrast. Real-window appearance and
-platform glass remain **[UNVERIFIED]**.
+The stylesheets target Tern **1.0.2** (`2d7f515`) and the documented omp
+text-token contract, with omp **19.7.1** as the schema reference. Headless CSS
+loading and computed-color checks cover the dark editor/sidebar and plugin
+isolation in light and high contrast; the Tern 1.0.2 live window confirms the
+tab-strip, file-tree and tool-title rules. Real-window appearance and platform
+glass remain **[UNVERIFIED]**.
 
 Tern's `--tn-*`, `--ed-*` and `.ft` selectors are version-sensitive internal
 channels; the theme also uses Tern's documented `--tv-*`, `--tk-*`, `--omp-*`

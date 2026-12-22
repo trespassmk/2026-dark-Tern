@@ -1,16 +1,18 @@
 # dark-2026
 
 2026 Dark for Tern as a plugin, rebuilt from the pinned VS Code Dark 2026
-source (`2026-dark.json` at `3891537b02`) for the Tern **0.9.60** contract.
-Version **v1.2.0** updates the palette to Tern 0.9.60 and fixes Reader user-message backgrounds.
+source (`2026-dark.json` at `3891537b02`) for the Tern **1.0.2** contract.
+Version **v1.2.0** updates the palette for the Tern theme contract (re-audited
+against Tern 1.0.2) and fixes Reader user-message backgrounds.
 
 ```sh
 tern plugin install github.com/trespassmk/2026-dark-Tern/plugin
 ```
 
-Then select a dark theme: Tern 0.9.60's default built-in dark look is
-**Titanium** (`theme_dark: "titanium"`; there is no `dark` theme id). The plugin
-paints its palette over the selected dark theme's variables. See the
+Then select a dark theme: Tern 1.0.2's default built-in dark look is
+**Titanium** (`theme_dark: "titanium"`; the Classic theme's `dark` look has id
+`classic`, so there is no `dark` theme id). The plugin paints its palette over
+the selected dark theme's variables. See the
 [repository README](../README.md) for what the plugin gives up compared with the
 CSS theme (programs' OSC colors and the picker swatch).
 
@@ -43,12 +45,14 @@ CSS theme (programs' OSC colors and the picker swatch).
 - Tab rules are scoped to `#tabbar .tb-tabs > [role='tab']`; the status bar is
   `#widgetbar`. These selectors come from Tern's rendered DOM, not a documented
   contract, and can change between versions. The status-segment selector
-  `#widgetbar .wg-seg[data-plugin='<plugin>']` is documented in the 0.9.60
+  `#widgetbar .wg-seg[data-plugin='<plugin>']` is documented in the 1.0.2
   `guides/chrome`; the tab-strip DOM below is an observation, not a contract.
-- A CSS theme's sheet loads after every plugin sheet and wins per declaration
-  (0.9.60 `guides/themes`, `styles/index`); only an inline `!important` beats
-  it. Keeping the CSS theme selected while the plugin is installed therefore
-  keeps the theme's palette, while the plugin adds what the theme is silent on.
+- A CSS theme builds on omp's default look unless `@import` names a base; its
+  sheet loads after every plugin sheet and wins per declaration (1.0.2
+  `guides/themes`, `styles/index`), with every declaration counting as
+  `!important`; only inline `!important` beats it. Keeping the CSS theme
+  selected while the plugin is installed therefore keeps the theme's palette,
+  while the plugin adds what the theme is silent on.
 
 Observed on Tern 0.9.56 (live window and headless session, dark theme): the tab strip is
 `nav#tabbar > div.tb-in > div.tb-tabs.kit-tabs > button.tt.kit-tab[role='tab']`;
@@ -57,10 +61,14 @@ matches the session tab and `button.tn-pl-scope.kit-tab`, which is why the rules
 are scoped to `#tabbar .tb-tabs`. The active top edge is an inset `box-shadow`,
 so it follows the tab's rounded corners. The status bar is
 `footer#widgetbar > div.wg-row` and stays hidden while no widgets are placed.
+Re-checked on Tern 1.0.2 (`2d7f515`, live window, dark theme): the same tab
+strip structure matched, and the tab, file-tree and `.sf-tool-title` rules
+computed to the expected colors.
 
-Tern 0.9.60 (`ce4a63c`) headless checks cover stylesheet parsing, editor and
-sidebar colors, and plugin isolation in light and high contrast. The status
-segment hook is documented in `guides/chrome`; the tab-strip hook remains
+Tern 0.9.60 (`ce4a63c`) headless checks covered stylesheet parsing, editor and
+sidebar colors, and plugin isolation in light and high contrast; the Tern 1.0.2
+live window re-checked the tab strip, file tree and tool-title colors. The
+status segment hook is documented in `guides/chrome`; the tab-strip hook remains
 version-sensitive. Real-window appearance, native glass and the rendered
 formatter segments remain **[UNVERIFIED]**.
 

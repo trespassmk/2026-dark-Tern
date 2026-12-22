@@ -9,13 +9,13 @@ This repository maintains the Tern `2026-dark` look in two forms:
 
 `docs/` is local only: the top-level `/*` rule in `.gitignore` ignores it and nothing under it is published. Keep research notes, specs and plans there, but never rely on them being in a clone.
 
-Released: `v1.2.0` (tag on `master`; `v1.1.0` was the first plugin release after the CSS-only `v1.0.0`, and `v0.1.0` the first plugin tag). The tab and status-bar selectors were observed on Tern 0.9.56 (live window and headless session; see `plugin/README.md`). The installed manual is now Tern 0.9.60 (`ce4a63c`); its documentation was re-audited. Real-window appearance and platform glass remain `[UNVERIFIED]`.
+Released: `v1.2.0` (tag on `master`; `v1.1.0` was the first plugin release after the CSS-only `v1.0.0`, and `v0.1.0` the first plugin tag). The tab and status-bar selectors were observed on Tern 0.9.56 (live window and headless session) and the tab strip was re-checked on Tern 1.0.2 (live window; see `plugin/README.md`). The installed manual is now Tern 1.0.2 (`2d7f515`); its documentation was re-audited. Real-window appearance and platform glass remain `[UNVERIFIED]`.
 
 ## Source of truth
 
 - Upstream palette (pinned): VS Code `extensions/theme-defaults/themes/2026-dark.json` at `microsoft/vscode@3891537b02` — https://github.com/microsoft/vscode/blob/3891537b02/extensions/theme-defaults/themes/2026-dark.json . JSONC (trailing comma); it includes `dark_modern.json`, which includes `dark_plus.json`, which includes `dark_vs.json`. Read the included layers before attributing a value to the 2026 file. Display label **Dark 2026**; file internal name **2026 Dark**.
 - Upstream omp theme schema (pinned): https://github.com/can1357/oh-my-pi/blob/v19.7.1/packages/tui/src/theme/schema.ts . Provenance only: Tern consumes the documented subset, not every schema key.
-- Tern 0.9.60 installed manual (`tern docs PAGE`, wins where public web docs lag): `styles/variables`, `guides/themes`, `elements/text`, `guides/chrome`, `styles/index`. Public docs: https://docs.stencil.so/tern/ . 0.9.60 facts used here: the default built-in dark look is `titanium` (`theme_dark: "titanium"`; `tern themes list` has no `dark` id); a CSS theme sheet loads after every plugin sheet and wins per declaration; `--sf-tint-*` is not listed in the 0.9.60 variables page (use hue roles and `--row-cur`).
+- Tern 1.0.2 installed manual (`tern docs PAGE`, wins where public web docs lag): `styles/variables`, `guides/themes`, `elements/text`, `guides/chrome`, `styles/index`. Public docs: https://docs.stencil.so/tern/ . 1.0.2 facts used here: the default dark look is `titanium` (`theme_dark: "titanium"`; the Classic theme's dark look is named `dark` with id `classic`, and `tern themes list` has no `dark` id); a CSS theme builds on omp's default look unless `@import` names a base, and its sheet loads after every plugin sheet and wins per declaration (every declaration counts as `!important`; only inline `!important` beats it); `--sf-tint-*` is not listed in the 1.0.2 variables page (use hue roles and `--row-cur`).
 - Official theme reference: `docs/theme-official.md` (local only, not committed)
 - VS Code Dark 2026 reference: `docs/vscode-dark-2026.md` (local only, not committed; palette, syntax, drift, Tern mapping)
 - VS Code Modern UI reference: `docs/vscode-modern-ui.md` (local only, not committed; settings, layout, tabs, frosted glass, color IDs)
@@ -25,17 +25,17 @@ Released: `v1.2.0` (tag on `master`; `v1.1.0` was the first plugin release after
 
 ## Palette invariants (theme and plugin)
 
-The v1.2.0 repo redesign updates `theme/2026-dark.css` and `plugin/chrome.css` for Tern 0.9.60. Real-window appearance and platform glass remain `[UNVERIFIED]`.
+The repo redesign updated `theme/2026-dark.css` and `plugin/chrome.css` for Tern 0.9.60; the contract was re-audited against Tern 1.0.2. Real-window appearance and platform glass remain `[UNVERIFIED]`.
 
 - Surfaces: `--bg-1` input `#191a1b`; `--bg-2` sidebar `#191a1b`; `--bg-3` follows `--tv-bg` `#191a1b` (matches VS Code `terminal.background`); `--bg-4`/`--bg-5`/`--bg-6` cards/widgets/solid floats `#202122`. Keep Tern's glass materials native where VS Code has no direct equivalent.
 - File editor: `#121314` / `#bbbebf` via a scoped internal fallback (there is no stable global `--ed-bg`); `.ft` selectors are internal.
 - Accent and lines: opaque `--accent` `#3994bc`; accent ring `#3994bcb3`; `--accent-fill` `#297aa0`; `--l2` `#2a2b2c`; `--row-cur` `#ffffff22`.
 - omp tool names: `--omp-toolTitle` and the scoped `[data-theme='dark'] .sf-tool-title` rule both use `#fa855e`, a color chosen by the user from the VS Code 2026 Dark reference. This is separate from `--accent` `#3994bc`; keep `#fa855e` for tool headings unless the user changes the selected tool-title color. The scoped rule is required because Tern's Reader/Spine tool heads color `.sf-tool-title` with `--t1`.
 - Syntax: numbers use `#b5cea8` (VS Code's effective inherited `constant.numeric`); generic constants use `#79c0ff`. Tern's flat `--tk-number`/`--tk-constant` cannot express every scope VS Code resolves by specificity.
-- No obsolete `--sf-tint-*`/`--sf-sel`/`--sf-status-bg` fills; use the 0.9.60 semantic hue roles (`--H-tint`, `--H-tint-strong`, `--H-border`, `--H-ring`), `--row-cur` and `--bg-2`, and leave native materials intact where there is no direct equivalent.
+- No obsolete `--sf-tint-*`/`--sf-sel`/`--sf-status-bg` fills; use the 1.0.2 semantic hue roles (`--H-tint`, `--H-tint-strong`, `--H-border`, `--H-ring`), `--row-cur` and `--bg-2`, and leave native materials intact where there is no direct equivalent.
 - `--omp-*`: use only the Tern-documented subset of omp text keys (`tern docs styles/variables#theme-token-colors`, `elements/text#program-theme-tokens`); do not assume optional omp schema tokens are consumed by Tern's bundled text protocol; never set `...Bg` tokens.
 - Sidebar/panel `#191a1b`; sidebar text `#bfbfbf`; editor text `#bbbebf`.
-- Prefer official stable Tern variables from `docs/theme-official.md` and the installed 0.9.60 `styles/variables`. Do not invent variables and expect Tern to consume them.
+- Prefer official stable Tern variables from `docs/theme-official.md` and the installed 1.0.2 `styles/variables`. Do not invent variables and expect Tern to consume them.
 - Treat `--tn-*`, `--ed-*`, `.ft` selectors and `section.tn-pane...` as version-sensitive internal channels.
 - The prior v1.1.0 mapping (terminal `#121314`, `--sf-tint-*` fills) is superseded; do not restore it.
 
@@ -53,7 +53,7 @@ Stylesheet (`plugin/chrome.css`):
 - `!important` only inside `@media (prefers-contrast: no-preference)`; Tern's high-contrast shades must win under `prefers-contrast: more`.
 - Gate every rule with `[data-theme='dark']`: variables on `:root[data-theme='dark']`, derived tokens on `html.tn-themed[data-theme='dark']`, other rules prefixed. Never `light-dark(var(--x), ...)` and never `@media (prefers-color-scheme)`.
 - Light appearance (`theme_light`) stays unpainted.
-- A CSS theme's sheet loads after every plugin sheet and wins per declaration (0.9.60 `guides/themes`, `styles/index`); only inline `!important` beats it. Plugin CSS is gated on `[data-theme='dark']`, so it paints over whichever dark theme is selected. In 0.9.60 the default built-in dark look is `titanium` (`theme_dark: "titanium"`); there is no `dark` theme id. Programs' OSC colors and the picker swatch come only from the selected theme's theme-level values (a CSS theme supplies them through bare `:root` rules); a plugin cannot set them, which is an accepted regression for the plugin.
+- A CSS theme builds on omp's default look unless `@import` names a base; its sheet loads after every plugin sheet and wins per declaration (1.0.2 `guides/themes`, `styles/index`), with every declaration counting as `!important`; only inline `!important` beats it. Plugin CSS is gated on `[data-theme='dark']`, so it paints over whichever dark theme is selected. In 1.0.2 the default dark look is `titanium` (`theme_dark: "titanium"`; the Classic theme's `dark` look has id `classic`, so there is no `dark` theme id). Programs' OSC colors and the picker swatch come only from the selected theme's theme-level values (a CSS theme supplies them through bare `:root` rules); a plugin cannot set them, which is an accepted regression for the plugin.
 - Selectors marked `[UNVERIFIED]` in the spec stay unverified until inspected in the real window.
 
 Formatters (`plugin/window.luau`, `plugin/lib/titles.luau`):
@@ -138,10 +138,10 @@ Exit 0 when every `--name: value` declared in the theme's `:root` blocks (the ba
 
 ## Documentation
 
-- Keep `docs/theme-official.md` aligned with the installed Tern 0.9.60 manual (`tern docs styles/variables`, `guides/themes`, `elements/text`, `guides/chrome`, `styles/index`) and `https://docs.stencil.so/tern/`; the installed manual wins when they disagree.
-- Cite official source URLs and the pinned upstream links above for documented behavior. Distinguish 0.9.56 observed behavior (tab/status DOM, live window and headless session) from 0.9.60 documentation findings; never present documentation as visual verification.
-- Distinguish official stable variables from local/internal mappings and repository-specific choices. Migration cautions for 0.9.60: `--tn-*`, `--ed-*`, `.ft` selectors and `section.tn-pane...` are internal; `--sf-tint-*`/`--sf-sel`/`--sf-status-bg` are not listed in the 0.9.60 variables page; `--sf-*` context variables need fallbacks; `--l1`..`--l4` are hairlines, not backgrounds; do not special-case glass.
-- `README.md` documents both installs: plugin (`tern plugin install github.com/<owner>/<repo>/plugin`, `tern plugin link plugin` for development) and CSS theme. State the built-in dark look (`titanium` in 0.9.60; no `dark` id), the CSS-theme/plugin coexistence rule (theme wins per declaration; plugin adds what the theme is silent on), and the OSC-color/picker-swatch regression.
+- Keep `docs/theme-official.md` aligned with the installed Tern 1.0.2 manual (`tern docs styles/variables`, `guides/themes`, `elements/text`, `guides/chrome`, `styles/index`) and `https://docs.stencil.so/tern/`; the installed manual wins when they disagree.
+- Cite official source URLs and the pinned upstream links above for documented behavior. Distinguish 0.9.56 observed behavior (tab/status DOM, live window and headless session), 0.9.60 headless checks, and 1.0.2 documentation findings plus the live-window selector re-check; never present documentation as visual verification.
+- Distinguish official stable variables from local/internal mappings and repository-specific choices. Migration cautions for 1.0.2: `--tn-*`, `--ed-*`, `.ft` selectors and `section.tn-pane...` are internal; `--sf-tint-*`/`--sf-sel`/`--sf-status-bg` are not listed in the 1.0.2 variables page; `--sf-*` context variables need fallbacks; `--l1`..`--l4` are hairlines, not backgrounds; do not special-case glass.
+- `README.md` documents both installs: plugin (`tern plugin install github.com/<owner>/<repo>/plugin`, `tern plugin link plugin` for development) and CSS theme. State the built-in dark look (`titanium` in 1.0.2; the Classic `dark` look has id `classic`, no `dark` id), the CSS-theme/plugin coexistence rule (theme wins per declaration; plugin adds what the theme is silent on), and the OSC-color/picker-swatch regression.
 - Correct attributions: the palette derives from VS Code's **Dark 2026** (`2026-dark.json`, internal name `2026 Dark`), which includes Dark Modern as a base layer; do not call the palette "Dark Modern".
 - Do not claim a theme or plugin is live or visually verified without checking the active Tern setting and observing the rendered UI. Mark unobserved redesign/real-window results `[UNVERIFIED]`.
 
