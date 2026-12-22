@@ -14,9 +14,8 @@ whatever Tern uses.
 It ships two ways:
 
 - **Plugin** (`plugin/`, recommended): the full palette over Tern's dark
-  appearance (Tern 0.9.60's default built-in dark look is **Titanium**,
-  `theme_dark: "titanium"`), plus tab and status-bar styling, tab and window
-  titles, a status segment, and program icons.
+  appearance, plus tab and status-bar styling, tab and window titles, a status
+  segment, and program icons.
 - **CSS theme** (`theme/2026-dark.css`): the palette alone, as one CSS file,
   selectable as `2026-dark`. No Lua, no runtime.
 
@@ -148,7 +147,7 @@ platform glass remain **[UNVERIFIED]**.
 
 Tern's `--tn-*`, `--ed-*` and `.ft` selectors are version-sensitive internal
 channels; the theme also uses Tern's documented `--tv-*`, `--tk-*`, `--omp-*`
-and `--ansi*` families. In 0.9.60, `--omp-*` covers the documented text-token
+and `--ansi*` families. Tern's `--omp-*` covers the documented text-token
 subset only (omp fills ending in `Bg` are ignored). A CSS theme's bare `:root`
 values are used as written, without the legibility changes Tern applies to omp
 JSON themes, so the palette supplies its own contrast.
@@ -173,11 +172,10 @@ contrast, so Tern's high-contrast shades still win. Its selectors for tabs and
 the status bar follow Tern's rendered DOM, which can change between versions.
 Plugin details: [`plugin/README.md`](plugin/README.md).
 
-**Status.** Latest release: `v1.2.0`. It updates the palette for Tern 0.9.60,
-replaces legacy surface tokens with `--bg-*`, `--fill-*`, selection and
-semantic-hue roles, and leaves Reader's user-message wrapper unpainted. A CSS
-theme is still required for matching OSC color replies and picker swatches;
-plugin CSS alone cannot supply those.
+**Status.** Latest release: `v1.2.0`. It replaces legacy surface tokens with
+`--bg-*`, `--fill-*`, selection and semantic-hue roles, and leaves Reader's
+user-message wrapper unpainted. A CSS theme is still required for matching OSC
+color replies and picker swatches; plugin CSS alone cannot supply those.
 
 ## See also
 
