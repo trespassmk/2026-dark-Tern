@@ -190,4 +190,5 @@ plugin CSS alone cannot supply those.
 ## License
 
 MIT. Palette values derive from VS Code's Dark 2026 theme, which is MIT licensed
-and includes Dark Modern as a base layer. See [LICENSE](LICENSE).
+and includes Dark Modern as a base layer. See [LICENSE](LICENSE) and
+[NOTICE](NOTICE).

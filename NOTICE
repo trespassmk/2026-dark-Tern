@@ -1,0 +1,8 @@
+2026 Dark for Tern
+Copyright (c) 2026 The 2026 Dark contributors
+
+Palette values in theme/2026-dark.css and plugin/chrome.css are derived from
+Visual Studio Code's Dark 2026 theme (2026-dark.json; internal name 2026 Dark),
+Copyright (c) Microsoft Corporation, distributed under the MIT License.
+
+https://github.com/microsoft/vscode/blob/3891537b02/extensions/theme-defaults/themes/2026-dark.json
